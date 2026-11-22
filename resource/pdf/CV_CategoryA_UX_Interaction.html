@@ -3,30 +3,30 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Chen Yongliang — UX / Interaction Designer</title>
+  <title>Chen Yongliang — Digital Media & Visual Designer</title>
   
-  <!-- Fonts: JetBrains Mono + Playfair Display + Noto Serif SC for Chinese characters -->
+  <!-- Fonts: Inter + Playfair Display (Pure Sans/Serif, no monospace) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&family=Noto+Serif+SC:wght@500;700&family=Playfair+Display:ital,wght@0,600;0,700;0,800;0,900;1,700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
   
   <style>
     /* 
-      PRINT-READY A4 DESIGN SYSTEM 
-      Editorial Black & White Layout
+      PRINT-READY A4 DESIGN SYSTEM — MASTER TEMPLATE 1
+      Digital Media & Visual Designer
       Two-Column Grid (3fr Left / 5fr Right)
-      Font Pairing: JetBrains Mono + Playfair Display
+      Font Pairing: Inter (UI/Body) + Playfair Display (Headlines)
     */
     :root {
       --bg: #ffffff;
       --fg: #111111;
-      --gray: #666666;
-      --light-gray: #888888;
-      --rule: #e5e5e5;
+      --gray: #555555;
+      --light-gray: #777777;
+      --rule: #dcdcdc;
       
-      --font-main: "JetBrains Mono", "SFMono-Regular", Consolas, Menlo, monospace;
-      --font-serif: "Playfair Display", "Didot", "Bodoni MT", "Georgia", serif;
-      --font-cjk: "Noto Serif SC", "Songti SC", "Source Han Serif SC", serif;
+      --font-main: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-serif: "Playfair Display", "Georgia", "Times New Roman", serif;
+      --font-cjk: "Inter", "Songti SC", "SimSun", serif;
     }
 
     * {
@@ -42,7 +42,7 @@
       font-family: var(--font-main);
       display: flex;
       justify-content: center;
-      padding: 24px 0;
+      padding: 20px 0;
       -webkit-font-smoothing: antialiased;
       -moz-osx-font-smoothing: grayscale;
     }
@@ -53,7 +53,7 @@
       height: 297mm;
       max-height: 297mm;
       background-color: var(--bg);
-      padding: 12mm 16mm 10mm 16mm;
+      padding: 10mm 16mm 10mm 16mm;
       box-shadow: 0 12px 35px rgba(0, 0, 0, 0.08);
       position: relative;
       display: flex;
@@ -68,9 +68,10 @@
     .header-container {
       display: flex;
       justify-content: space-between;
-      align-items: flex-start;
-      margin-bottom: 5mm;
-      padding-bottom: 1mm;
+      align-items: flex-end;
+      margin-bottom: 5.5mm;
+      padding-bottom: 2.5mm;
+      border-bottom: 1px solid var(--rule);
     }
 
     .name-block {
@@ -80,8 +81,8 @@
 
     .name-block h1 {
       font-family: var(--font-serif);
-      font-size: 3.9rem;
-      line-height: 0.84;
+      font-size: 3.5rem;
+      line-height: 0.86;
       letter-spacing: -0.04em;
       font-weight: 700;
       color: var(--fg);
@@ -89,24 +90,24 @@
     }
 
     .name-sub {
-      margin-top: 8px;
-      font-family: var(--font-cjk);
-      font-size: 0.95rem;
-      font-weight: 500;
-      letter-spacing: 0.28em;
-      color: var(--gray);
+      margin-top: 2.5mm;
+      font-size: 0.82rem;
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
     }
 
-    .role-title {
-      writing-mode: vertical-rl;
-      text-orientation: mixed;
-      text-transform: uppercase;
-      font-size: 0.74rem;
-      letter-spacing: 0.16em;
-      font-weight: 700;
+    .name-sub .cn-name {
+      font-weight: 600;
+      letter-spacing: 0.15em;
       color: var(--fg);
-      padding-top: 2px;
-      white-space: nowrap;
+    }
+
+    .name-sub .role-subtitle {
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--gray);
     }
 
     /* =========================================
@@ -115,7 +116,7 @@
     .content-grid {
       display: grid;
       grid-template-columns: 3fr 5fr;
-      column-gap: 11mm;
+      gap: 11mm;
       flex-grow: 1;
     }
 
@@ -135,17 +136,17 @@
     }
 
     .section-title {
-      font-size: 0.80rem;
-      font-weight: 800;
+      font-size: 0.78rem;
+      font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: 0.1em;
+      letter-spacing: 0.08em;
       color: var(--fg);
       margin-bottom: 1.8mm;
     }
 
-    p, li {
-      font-size: 0.69rem;
-      line-height: 1.4;
+    p, li, .profile-text, .skill-items, .skill-desc, .work-desc, .entry-bullets li, .entry-list li {
+      font-size: 0.73rem;
+      line-height: 1.46;
       color: #222222;
     }
 
@@ -154,16 +155,13 @@
        ========================================= */
     .profile-text {
       text-align: left;
-      color: #222222;
-      line-height: 1.42;
-      font-size: 0.685rem;
+      color: #262626;
+      hyphens: none;
     }
 
     /* Technical Skills */
     .skill-group {
-      margin-bottom: 1.8mm;
-      font-size: 0.68rem;
-      line-height: 1.34;
+      margin-bottom: 2.2mm;
     }
 
     .skill-group:last-child {
@@ -174,12 +172,12 @@
       font-weight: 700;
       color: var(--fg);
       text-transform: uppercase;
-      letter-spacing: 0.04em;
-      font-size: 0.68rem;
+      letter-spacing: 0.03em;
+      font-size: 0.73rem;
       margin-bottom: 0.4mm;
     }
 
-    .skill-items {
+    .skill-items, .skill-desc {
       color: #333333;
     }
 
@@ -187,8 +185,9 @@
     .info-item {
       display: flex;
       align-items: baseline;
-      font-size: 0.69rem;
-      line-height: 1.45;
+      gap: 3.5mm;
+      font-size: 0.73rem;
+      line-height: 1.46;
       margin-bottom: 1.0mm;
       color: #222222;
     }
@@ -199,7 +198,7 @@
 
     .info-item strong {
       color: var(--fg);
-      width: 19mm;
+      width: 20mm;
       flex-shrink: 0;
       font-weight: 700;
       letter-spacing: 0.02em;
@@ -226,22 +225,23 @@
     }
 
     .entry-header {
-      margin-bottom: 0.8mm;
+      margin-bottom: 0.6mm;
     }
 
     .entry-title {
-      font-size: 0.77rem;
+      font-size: 0.76rem;
       font-weight: 700;
       color: var(--fg);
       text-transform: uppercase;
-      letter-spacing: 0.025em;
+      letter-spacing: 0.02em;
       line-height: 1.25;
     }
 
     .entry-meta {
-      font-size: 0.66rem;
+      font-size: 0.70rem;
       color: var(--gray);
-      margin-top: 0.4mm;
+      margin-top: 0.3mm;
+      margin-bottom: 0.6mm;
       font-style: italic;
     }
 
@@ -255,15 +255,13 @@
     .entry-bullets {
       list-style: none;
       padding-left: 0;
-      margin-top: 0.8mm;
+      margin-top: 0.4mm;
     }
 
     .entry-bullets li {
       position: relative;
       padding-left: 9px;
-      margin-bottom: 0.8mm;
-      line-height: 1.34;
-      font-size: 0.68rem;
+      margin-bottom: 0.6mm;
       color: #282828;
     }
 
@@ -282,7 +280,7 @@
 
     /* Education Items */
     .edu-entry {
-      margin-bottom: 1.8mm;
+      margin-bottom: 2.2mm;
     }
 
     .edu-entry:last-child {
@@ -294,12 +292,12 @@
       font-weight: 700;
       color: var(--fg);
       text-transform: uppercase;
-      letter-spacing: 0.02em;
-      line-height: 1.2;
+      letter-spacing: 0.015em;
+      line-height: 1.25;
     }
 
     .edu-meta {
-      font-size: 0.66rem;
+      font-size: 0.70rem;
       color: var(--gray);
       margin-top: 0.3mm;
       font-style: italic;
@@ -314,7 +312,8 @@
     /* Project Entries */
     .project-entry {
       margin-bottom: 1.8mm;
-      line-height: 1.32;
+      line-height: 1.42;
+      font-size: 0.73rem;
     }
 
     .project-entry:last-child {
@@ -322,16 +321,16 @@
     }
 
     .project-title {
-      font-size: 0.72rem;
+      font-size: 0.74rem;
       font-weight: 700;
       color: var(--fg);
-      letter-spacing: 0.02em;
+      letter-spacing: 0.01em;
     }
 
     .project-year {
-      font-weight: 400;
+      font-weight: 500;
       color: var(--gray);
-      font-size: 0.67rem;
+      font-size: 0.70rem;
     }
 
     .project-sep {
@@ -340,7 +339,7 @@
     }
 
     .project-desc {
-      font-size: 0.675rem;
+      font-size: 0.73rem;
       color: #333333;
     }
 
@@ -351,11 +350,12 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding-top: 2.2mm;
-      font-size: 0.59rem;
+      padding-top: 2.5mm;
+      font-size: 0.62rem;
       color: var(--light-gray);
-      letter-spacing: 0.08em;
+      letter-spacing: 0.06em;
       text-transform: uppercase;
+      border-top: 1px solid #f0f0f0;
     }
 
     /* =========================================
@@ -381,7 +381,7 @@
         width: 210mm !important;
         height: 297mm !important;
         max-height: 297mm !important;
-        padding: 12mm 16mm 10mm 16mm !important;
+        padding: 10mm 16mm 10mm 16mm !important;
         box-shadow: none !important;
         border: none !important;
         margin: 0 !important;
@@ -397,18 +397,18 @@
   <!-- Single A4 Canvas Container -->
   <div class="page">
     
-    <!-- Header Block -->
+    <!-- Header Block (Clean Horizontal Alignment with 5.5mm margin-bottom & 1px solid #dcdcdc) -->
     <header class="header-container">
       <div class="name-block">
         <h1>chen<br>yongliang</h1>
-        <div class="name-sub">陈泳梁</div>
-      </div>
-      <div class="role-title">
-        UX / INTERACTION DESIGNER
+        <div class="name-sub">
+          <span class="cn-name">陈泳梁</span>
+          <span class="role-subtitle">/ DIGITAL MEDIA &amp; VISUAL DESIGNER</span>
+        </div>
       </div>
     </header>
 
-    <!-- Main Content 2-Column Grid -->
+    <!-- Main Content 2-Column Grid (11mm gap) -->
     <div class="content-grid">
       
       <!-- LEFT COLUMN (3fr) -->
@@ -418,7 +418,7 @@
         <section class="section-block">
           <h2 class="section-title">Profile</h2>
           <p class="profile-text">
-            Interaction Designer and Digital Media Artist with cross-disciplinary training from Bauhaus-Universität Weimar and HfK Bremen. Specialized in bridging creative coding, physical computing, and human-centered design to create intuitive, immersive user experiences. Experienced in rapid prototyping with both code and hardware.
+            Digital Media and Visual Designer pursuing an M.A. in Media Art &amp; Design at Bauhaus-Universität Weimar (following a B.A. in Digital Media at HfK Bremen). Focused on clean interface layout, visual asset production, photography, and interactive prototyping. Experienced in structured, detail-oriented execution using Figma, Adobe Creative Cloud, Blender, and TouchDesigner.
           </p>
         </section>
 
@@ -427,28 +427,18 @@
           <h2 class="section-title">Technical Skills</h2>
           
           <div class="skill-group">
-            <div class="skill-label">Design Tools</div>
-            <div class="skill-items">Figma, Adobe CC (InDesign, Photoshop, Illustrator, After Effects)</div>
+            <div class="skill-label">Core Design</div>
+            <div class="skill-items">Figma, ProtoPie, Adobe CC (Photoshop, Illustrator, InDesign, Premiere Pro, After Effects), Blender, Wireframing, Visual Layout</div>
           </div>
 
           <div class="skill-group">
-            <div class="skill-label">Prototyping</div>
-            <div class="skill-items">ProtoPie, p5.js, Processing, Arduino/ESP32</div>
+            <div class="skill-label">Conceptual Prototyping &amp; Media Exploration</div>
+            <div class="skill-items">HTML/CSS, JavaScript/p5.js, Processing, Python, TouchDesigner, Arduino/ESP32</div>
           </div>
 
           <div class="skill-group">
-            <div class="skill-label">Creative Coding</div>
-            <div class="skill-items">JavaScript/HTML/CSS, Python, TouchDesigner</div>
-          </div>
-
-          <div class="skill-group">
-            <div class="skill-label">3D &amp; Motion</div>
-            <div class="skill-items">Blender, Cinema 4D, WebGL/Three.js</div>
-          </div>
-
-          <div class="skill-group">
-            <div class="skill-label">Research</div>
-            <div class="skill-items">User Testing, Design Thinking, Wireframing</div>
+            <div class="skill-label">Photography &amp; Media Production</div>
+            <div class="skill-items">Architectural, street &amp; portrait photography, image retouching, video editing, projection mapping</div>
           </div>
         </section>
 
@@ -464,8 +454,9 @@
         <!-- Contact Block -->
         <section class="section-block">
           <h2 class="section-title">Contact</h2>
+          <div class="info-item"><strong>Location</strong> <span>Weimar, Germany (Open to Hybrid / Remote)</span></div>
           <div class="info-item"><strong>Phone</strong> <span>+49 (0)152 03524073</span></div>
-          <div class="info-item"><strong>Email</strong> <a href="mailto:ychen@hfk-bremen.de">ychen@hfk-bremen.de</a></div>
+          <div class="info-item"><strong>Email</strong> <a href="mailto:yongliang.chen@uni-weimar.de">yongliang.chen@uni-weimar.de</a></div>
           <div class="info-item"><strong>Web</strong> <a href="https://ylianchen.github.io" target="_blank">ylianchen.github.io</a></div>
           <div class="info-item"><strong>GitHub</strong> <a href="https://github.com/ylianchen" target="_blank">github.com/ylianchen</a></div>
         </section>
@@ -481,35 +472,44 @@
 
           <div class="entry">
             <div class="entry-header">
-              <div class="entry-title">UX Prototyper &amp; Interactive Installation Artist</div>
+              <div class="entry-title">Japanese Language Instructor (Freelance)</div>
+              <div class="entry-meta">Sprachschule Aktiv Bremen <span class="divider">|</span> 2023 — 2026</div>
+            </div>
+            <ul class="entry-bullets">
+              <li>Designed and taught structured Japanese language courses (levels A1–C1) for adult learners and small groups in Germany.</li>
+              <li>Developed clear, systematic grammar and vocabulary learning materials tailored to German- and English-speaking students.</li>
+            </ul>
+          </div>
+
+          <div class="entry">
+            <div class="entry-header">
+              <div class="entry-title">Digital Media Artist &amp; Visual Designer</div>
               <div class="entry-meta">Freelance, Bremen &amp; Weimar <span class="divider">|</span> 2020 — Present</div>
             </div>
             <ul class="entry-bullets">
-              <li>Designed and developed 6+ interactive installations combining sensor-based inputs (Kinect, ultrasonic, infrared) with real-time generative visuals</li>
-              <li>Created responsive UI prototypes using p5.js, JavaScript, and physical computing platforms (Arduino, ESP32)</li>
-              <li>Conducted iterative user testing in exhibition contexts with 500+ visitors</li>
+              <li>Produced visual assets, architectural/portrait photography, image retouching, and layout designs for exhibitions and digital publications.</li>
+              <li>Created web interface prototypes and screen-based interactive media works using Figma, Adobe CC, and HTML/CSS.</li>
+              <li>Conceived and set up 6+ media installations combining projection mapping and sensor-based visual feedback.</li>
+            </ul>
+          </div>
+
+          <div class="entry">
+            <div class="entry-header">
+              <div class="entry-title">Creative Assistant</div>
+              <div class="entry-meta">Hafnia Foundation, Xiamen / Valparaíso <span class="divider">|</span> 2020</div>
+            </div>
+            <ul class="entry-bullets">
+              <li>Assisted international art production with bilingual written translation, visual documentation, and digital archive organization.</li>
             </ul>
           </div>
 
           <div class="entry">
             <div class="entry-header">
               <div class="entry-title">Academic Assistant — Digital Media Arts</div>
-              <div class="entry-meta">ICI, Xiamen University <span class="divider">|</span> 2019 — Present</div>
+              <div class="entry-meta">ICI, Xiamen University <span class="divider">|</span> 2019 — 2020</div>
             </div>
             <ul class="entry-bullets">
-              <li>Supported curriculum in interaction design, creative coding, and digital prototyping</li>
-              <li>Mentored students in user-centered design processes and interactive media projects</li>
-            </ul>
-          </div>
-
-          <div class="entry">
-            <div class="entry-header">
-              <div class="entry-title">Co-founder, Game Designer &amp; Art Director</div>
-              <div class="entry-meta">Cheap Universe Game Studio, Xiamen <span class="divider">|</span> 2017 — 2019</div>
-            </div>
-            <ul class="entry-bullets">
-              <li>Led UX/UI design and art direction for interactive game products</li>
-              <li>Designed user flows, interface layouts, and interactive feedback systems</li>
+              <li>Assisted teaching in interaction design, creative coding, and digital prototyping; mentored undergraduate studio projects.</li>
             </ul>
           </div>
         </section>
@@ -534,24 +534,32 @@
           </div>
         </section>
 
-        <!-- Selected Projects Block -->
+        <!-- Selected Projects & Media Works Block -->
         <section class="section-block">
-          <h2 class="section-title">Selected Projects</h2>
+          <h2 class="section-title">Selected Projects &amp; Media Works</h2>
 
           <div class="project-entry">
-            <strong class="project-title">Abyss Archive</strong> <span class="project-year">(2026)</span> <span class="project-sep">—</span> <span class="project-desc">Interactive media installation: custom web UI + TouchDesigner projection + user behavior-driven generative system</span>
+            <strong class="project-title">Abyss Archive</strong> <span class="project-year">(2026)</span> <span class="project-sep">—</span> <span class="project-desc">Custom retro desktop web UI design, information layout &amp; TouchDesigner visual projection.</span>
           </div>
 
           <div class="project-entry">
-            <strong class="project-title">Iterative Live</strong> <span class="project-year">(2023)</span> <span class="project-sep">—</span> <span class="project-desc">Real-time Kinect motion tracking + prompt-driven generative algorithms</span>
+            <strong class="project-title">Contour Study</strong> <span class="project-year">(2021)</span> <span class="project-sep">—</span> <span class="project-desc">Architectural photography investigation &amp; 3D digital form reconstruction animation.</span>
           </div>
 
           <div class="project-entry">
-            <strong class="project-title">SA(f)E SPACE</strong> <span class="project-year">(2022)</span> <span class="project-sep">—</span> <span class="project-desc">Wearable interactive device with distance sensors reacting to human proximity</span>
+            <strong class="project-title">Iterative Live</strong> <span class="project-year">(2023)</span> <span class="project-sep">—</span> <span class="project-desc">Real-time motion tracking &amp; prompt-based generative visual projection system.</span>
           </div>
 
           <div class="project-entry">
-            <strong class="project-title">The Window</strong> <span class="project-year">(2018)</span> <span class="project-sep">—</span> <span class="project-desc">Interactive browser game exploring information architecture and user agency</span>
+            <strong class="project-title">Polytope XIa</strong> <span class="project-year">(2023)</span> <span class="project-sep">—</span> <span class="project-desc">Site-specific audiovisual spatial composition &amp; multi-projector mapping in Bremen.</span>
+          </div>
+
+          <div class="project-entry">
+            <strong class="project-title">Road Rage</strong> <span class="project-year">(2021)</span> &amp; <strong class="project-title">The Window</strong> <span class="project-year">(2018)</span> <span class="project-sep">—</span> <span class="project-desc">Playable 2D browser games focusing on UI feedback, pixel/vector graphics &amp; game mechanics.</span>
+          </div>
+
+          <div class="project-entry">
+            <strong class="project-title">SEED</strong> <span class="project-year">(2019)</span> <span class="project-sep">—</span> <span class="project-desc">Interactive game installation (university capstone project) exploring environmental visual storytelling.</span>
           </div>
         </section>
 
@@ -561,8 +569,8 @@
 
     <!-- Minimal Bottom Footer -->
     <footer class="cv-footer">
-      <span>Yongliang Chen — Portfolio: ylianchen.github.io</span>
-      <span>Category A: UX/UI &amp; Interaction Design</span>
+      <span>Chen Yongliang · Curriculum Vitae</span>
+      <span>ylianchen.github.io</span>
     </footer>
 
   </div>

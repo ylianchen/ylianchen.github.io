@@ -3,18 +3,18 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>YCHen — Curriculum Vitae</title>
+  <title>Chen Yongliang — Curriculum Vitae</title>
   <link rel="stylesheet" href="resource/css/style.css">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700;800&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
   
   <style>
     :root {
       --bg: #ffffff;
       --fg: #111111;
-      --gray: #888888;
-      --font-main: "JetBrains Mono", monospace;
+      --gray: #666666;
+      --font-main: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       --font-serif: "Playfair Display", "Georgia", serif;
     }
 
@@ -33,26 +33,43 @@
     .cv-header {
       display: flex;
       justify-content: space-between;
-      align-items: flex-start;
-      margin-bottom: 40px;
+      align-items: flex-end;
+      margin-bottom: 35px;
       padding-bottom: 20px;
       border-bottom: 2px solid #111;
     }
 
     .cv-name h1 {
       font-family: var(--font-serif);
-      font-size: 4rem;
-      line-height: 0.9;
+      font-size: 3.8rem;
+      line-height: 0.88;
       letter-spacing: -0.04em;
       font-weight: 700;
       color: #111;
       text-transform: lowercase;
     }
 
-    .cv-role {
-      font-size: 1.5rem;
-      font-weight: bold;
+    .cv-name-sub {
+      margin-top: 10px;
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      font-size: 0.85rem;
+      color: var(--gray);
+    }
+
+    .cv-name-sub .cn-name {
+      font-weight: 600;
       color: #111;
+      letter-spacing: 0.15em;
+    }
+
+    .cv-role-sub {
+      font-size: 0.82rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--gray);
     }
 
     .cv-grid {
@@ -62,10 +79,10 @@
     }
 
     .cv-section-title {
-      font-size: 0.9rem;
+      font-size: 0.85rem;
       font-weight: 800;
       text-transform: uppercase;
-      letter-spacing: 0.1em;
+      letter-spacing: 0.08em;
       color: #111;
       margin-bottom: 12px;
       padding-bottom: 4px;
@@ -73,35 +90,40 @@
     }
 
     .cv-block {
-      margin-bottom: 28px;
+      margin-bottom: 26px;
     }
 
     .cv-item {
+      display: flex;
+      align-items: baseline;
+      gap: 14px;
       margin-bottom: 8px;
-      font-size: 0.85rem;
+      font-size: 0.82rem;
       line-height: 1.5;
     }
 
     .cv-item strong {
       color: #111;
       display: inline-block;
-      min-width: 80px;
+      min-width: 90px;
+      flex-shrink: 0;
     }
 
     .cv-entry {
-      margin-bottom: 18px;
+      margin-bottom: 16px;
     }
 
     .cv-entry-title {
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       font-weight: 700;
       color: #111;
       text-transform: uppercase;
+      letter-spacing: 0.02em;
       margin-bottom: 2px;
     }
 
     .cv-entry-meta {
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       color: var(--gray);
       margin-bottom: 4px;
       font-style: italic;
@@ -109,6 +131,25 @@
 
     .cv-entry-meta .divider {
       margin: 0 6px;
+    }
+
+    .cv-entry-desc {
+      font-size: 0.80rem;
+      line-height: 1.46;
+      color: #333;
+    }
+
+    .cv-entry-bullets {
+      list-style-type: disc;
+      padding-left: 18px;
+      margin-top: 4px;
+    }
+
+    .cv-entry-bullets li {
+      font-size: 0.80rem;
+      line-height: 1.46;
+      color: #333;
+      margin-bottom: 2px;
     }
 
     @media screen and (max-width: 768px) {
@@ -159,9 +200,10 @@
       <header class="cv-header">
         <div class="cv-name">
           <h1>chen<br>yongliang</h1>
-        </div>
-        <div class="cv-role">
-          *
+          <div class="cv-name-sub">
+            <span class="cn-name">陈泳梁</span>
+            <span class="cv-role-sub">/ Digital Media &amp; Visual Designer</span>
+          </div>
         </div>
       </header>
 
@@ -178,9 +220,11 @@
 
           <div class="cv-block">
             <h2 class="cv-section-title">Contact Info</h2>
-            <div class="cv-item"><strong>Phone</strong> 0152 03524073</div>
-            <div class="cv-item"><strong>Email</strong> ychen@hfk-bremen.de</div>
-            <div class="cv-item"><strong>Web</strong> ylianchen.github.io</div>
+            <div class="cv-item"><strong>Location</strong> <span>Weimar, Germany (Open to Hybrid / Remote)</span></div>
+            <div class="cv-item"><strong>Phone</strong> <span>0152 03524073</span></div>
+            <div class="cv-item"><strong>Email</strong> <span>yongliang.chen@uni-weimar.de</span></div>
+            <div class="cv-item"><strong>Web</strong> <span>ylianchen.github.io</span></div>
+            <div class="cv-item"><strong>GitHub</strong> <span>github.com/ylianchen</span></div>
           </div>
         </div>
 
@@ -190,23 +234,34 @@
             <h2 class="cv-section-title">Work Experience</h2>
             
             <div class="cv-entry">
-              <div class="cv-entry-title">Japanese Teacher</div>
+              <div class="cv-entry-title">Japanese Language Instructor (Freelance)</div>
               <div class="cv-entry-meta">Sprachschule Aktiv Bremen <span class="divider">|</span> 2023 — 2026</div>
+              <ul class="cv-entry-bullets">
+                <li>Designed and taught structured Japanese language courses (levels A1–C1) for adult learners and small groups in Germany.</li>
+                <li>Developed clear, systematic grammar and vocabulary learning materials tailored to German- and English-speaking students.</li>
+              </ul>
             </div>
 
             <div class="cv-entry">
-              <div class="cv-entry-title">Academic Assistant</div>
-              <div class="cv-entry-meta">ICI Xiamen University, Digital Media Arts <span class="divider">|</span> 2019 — Present</div>
-            </div>
-
-            <div class="cv-entry">
-              <div class="cv-entry-title">Street & Portrait Photographer</div>
-              <div class="cv-entry-meta">Freelance, Bremen <span class="divider">|</span> 2017 — Present</div>
+              <div class="cv-entry-title">Digital Media Artist &amp; Visual Designer</div>
+              <div class="cv-entry-meta">Freelance, Bremen &amp; Weimar <span class="divider">|</span> 2020 — Present</div>
+              <ul class="cv-entry-bullets">
+                <li>Produced visual assets, architectural/portrait photography, image retouching, and layout designs for exhibitions and digital publications.</li>
+                <li>Created web interface prototypes and screen-based interactive media works using Figma, Adobe CC, and HTML/CSS.</li>
+                <li>Conceived and set up 6+ media installations combining projection mapping and sensor-based visual feedback.</li>
+              </ul>
             </div>
 
             <div class="cv-entry">
               <div class="cv-entry-title">Creative Assistant</div>
               <div class="cv-entry-meta">Hafnia Foundation, Xiamen / Valparaíso <span class="divider">|</span> 2020</div>
+              <div class="cv-entry-desc">Assisted international art production with bilingual written translation, visual documentation, and digital archive organization.</div>
+            </div>
+
+            <div class="cv-entry">
+              <div class="cv-entry-title">Academic Assistant — Digital Media Arts</div>
+              <div class="cv-entry-meta">ICI, Xiamen University <span class="divider">|</span> 2019 — 2020</div>
+              <div class="cv-entry-desc">Assisted teaching in interaction design, creative coding, and digital prototyping; mentored undergraduate studio projects.</div>
             </div>
           </div>
 
@@ -215,16 +270,16 @@
             
             <div class="cv-entry">
               <div class="cv-entry-title">MA, Mediengestaltung</div>
-              <div class="cv-entry-meta">Bauhaus University, Weimar <span class="divider">|</span> 2025 — Present</div>
+              <div class="cv-entry-meta">Bauhaus-Universität Weimar <span class="divider">|</span> 2025 — Present</div>
             </div>
 
             <div class="cv-entry">
-              <div class="cv-entry-title">Digital Media</div>
-              <div class="cv-entry-meta">Hochschule für Künste Bremen <span class="divider">|</span> 2020 — Present</div>
+              <div class="cv-entry-title">BA, Digital Media</div>
+              <div class="cv-entry-meta">Hochschule für Künste Bremen <span class="divider">|</span> 2020 — 2025</div>
             </div>
 
             <div class="cv-entry">
-              <div class="cv-entry-title">Digital Media Arts</div>
+              <div class="cv-entry-title">BA, Digital Media Arts</div>
               <div class="cv-entry-meta">Xiamen University <span class="divider">|</span> 2015 — 2019</div>
             </div>
           </div>
@@ -233,7 +288,7 @@
             <h2 class="cv-section-title">Selected Exhibitions</h2>
             
             <div class="cv-entry">
-              <div class="cv-entry-title">Polytope Xla</div>
+              <div class="cv-entry-title">Polytope XIa</div>
               <div class="cv-entry-meta">Speicher XI A, Bremen <span class="divider">|</span> 2023</div>
             </div>
 
@@ -249,7 +304,7 @@
 
             <div class="cv-entry">
               <div class="cv-entry-title">Still frames in the stream</div>
-              <div class="cv-entry-meta">International Animation & Film Festival, Xiamen <span class="divider">|</span> 2018</div>
+              <div class="cv-entry-meta">International Animation &amp; Film Festival, Xiamen <span class="divider">|</span> 2018</div>
             </div>
 
             <div class="cv-entry">
@@ -263,4 +318,4 @@
   </main>
 
 </body>
-</html>
+</html>

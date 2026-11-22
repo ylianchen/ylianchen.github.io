@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chen Yongliang — Digital Media & Visual Designer</title>
+  
+  <!-- Fonts: Inter + Playfair Display (Pure Sans/Serif, no monospace) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+  
+  <style>
+    /* 
+      PRINT-READY A4 DESIGN SYSTEM — MASTER TEMPLATE 1
+      Digital Media & Visual Designer
+      Two-Column Grid (3fr Left / 5fr Right)
+      Font Pairing: Inter (UI/Body) + Playfair Display (Headlines)
+    */
+    :root {
+      --bg: #ffffff;
+      --fg: #111111;
+      --gray: #555555;
+      --light-gray: #777777;
+      --rule: #dcdcdc;
+      
+      --font-main: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-serif: "Playfair Display", "Georgia", "Times New Roman", serif;
+      --font-cjk: "Inter", "Songti SC", "SimSun", serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: #ededed;
+      color: var(--fg);
+      font-family: var(--font-main);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 16px 0 28px 0;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    .screen-toolbar {
+      width: 210mm;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      font-size: 0.72rem;
+      color: #555555;
+    }
+
+    .screen-toolbar .badge {
+      background: #111111;
+      color: #ffffff;
+      padding: 3px 8px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      font-size: 0.68rem;
+    }
+
+    .print-btn {
+      background: #111111;
+      color: #ffffff;
+      border: 1px solid #111111;
+      padding: 4px 12px;
+      font-family: var(--font-main);
+      font-size: 0.68rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background 0.15s ease;
+    }
+
+    .print-btn:hover {
+      background: #333333;
+    }
+
+    .page {
+      width: 210mm;
+      height: 297mm;
+      max-height: 297mm;
+      background-color: var(--bg);
+      padding: 10mm 16mm 10mm 16mm;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+    }
+
+    .header-container {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-bottom: 5.5mm;
+      padding-bottom: 2.5mm;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .name-block {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .name-block h1 {
+      font-family: var(--font-serif);
+      font-size: 3.5rem;
+      line-height: 0.86;
+      letter-spacing: -0.04em;
+      font-weight: 700;
+      color: var(--fg);
+      text-transform: lowercase;
+    }
+
+    .name-sub {
+      margin-top: 2.5mm;
+      font-size: 0.82rem;
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+    }
+
+    .name-sub .cn-name {
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      color: var(--fg);
+    }
+
+    .name-sub .role-subtitle {
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--gray);
+    }
+
+    .content-grid {
+      display: grid;
+      grid-template-columns: 3fr 5fr;
+      gap: 11mm;
+      flex-grow: 1;
+    }
+
+    .left-col, .right-col {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .section-block {
+      margin-bottom: 4.2mm;
+    }
+
+    .section-block:last-child {
+      margin-bottom: 0;
+    }
+
+    .section-title {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--fg);
+      margin-bottom: 1.8mm;
+    }
+
+    p, li, .profile-text, .skill-items, .skill-desc, .work-desc, .entry-bullets li, .entry-list li {
+      font-size: 0.73rem;
+      line-height: 1.46;
+      color: #222222;
+    }
+
+    .profile-text {
+      text-align: left;
+      color: #262626;
+      hyphens: none;
+    }
+
+    .skill-group {
+      margin-bottom: 2.2mm;
+    }
+
+    .skill-group:last-child {
+      margin-bottom: 0;
+    }
+
+    .skill-label {
+      font-weight: 700;
+      color: var(--fg);
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      font-size: 0.73rem;
+      margin-bottom: 0.5mm;
+    }
+
+    .skill-items, .skill-desc {
+      color: #333333;
+    }
+
+    .info-item {
+      display: flex;
+      align-items: baseline;
+      gap: 3.5mm;
+      font-size: 0.73rem;
+      line-height: 1.46;
+      margin-bottom: 1.0mm;
+      color: #222222;
+    }
+
+    .info-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .info-item strong {
+      color: var(--fg);
+      width: 20mm;
+      flex-shrink: 0;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+
+    .info-item a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .info-item a:hover {
+      text-decoration: underline;
+    }
+
+    .entry {
+      margin-bottom: 2.8mm;
+    }
+
+    .entry:last-child {
+      margin-bottom: 0;
+    }
+
+    .entry-header {
+      margin-bottom: 0.6mm;
+    }
+
+    .entry-title {
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--fg);
+      text-transform: uppercase;
+      letter-spacing: 0.02em;
+      line-height: 1.25;
+    }
+
+    .entry-meta {
+      font-size: 0.70rem;
+      color: var(--gray);
+      margin-top: 0.3mm;
+      margin-bottom: 0.6mm;
+      font-style: italic;
+    }
+
+    .entry-meta .divider {
+      margin: 0 4px;
+      font-style: normal;
+      color: #aaa;
+    }
+
+    .entry-bullets {
+      list-style: none;
+      padding-left: 0;
+      margin-top: 0.4mm;
+    }
+
+    .entry-bullets li {
+      position: relative;
+      padding-left: 9px;
+      margin-bottom: 0.6mm;
+      color: #282828;
+    }
+
+    .entry-bullets li:last-child {
+      margin-bottom: 0;
+    }
+
+    .entry-bullets li::before {
+      content: "•";
+      position: absolute;
+      left: 0;
+      top: -0.5px;
+      color: var(--gray);
+      font-size: 0.72rem;
+    }
+
+    .edu-entry {
+      margin-bottom: 2.2mm;
+    }
+
+    .edu-entry:last-child {
+      margin-bottom: 0;
+    }
+
+    .edu-title {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--fg);
+      text-transform: uppercase;
+      letter-spacing: 0.015em;
+      line-height: 1.25;
+    }
+
+    .edu-meta {
+      font-size: 0.70rem;
+      color: var(--gray);
+      margin-top: 0.3mm;
+      font-style: italic;
+    }
+
+    .edu-meta .divider {
+      margin: 0 4px;
+      font-style: normal;
+      color: #aaa;
+    }
+
+    .project-entry {
+      margin-bottom: 1.8mm;
+      line-height: 1.42;
+      font-size: 0.73rem;
+    }
+
+    .project-entry:last-child {
+      margin-bottom: 0;
+    }
+
+    .project-title {
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--fg);
+      letter-spacing: 0.01em;
+    }
+
+    .project-year {
+      font-weight: 500;
+      color: var(--gray);
+      font-size: 0.70rem;
+    }
+
+    .project-sep {
+      color: var(--gray);
+      margin: 0 3px;
+    }
+
+    .project-desc {
+      font-size: 0.73rem;
+      color: #333333;
+    }
+
+    .cv-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 2.5mm;
+      font-size: 0.62rem;
+      color: var(--light-gray);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      border-top: 1px solid #f0f0f0;
+    }
+
+    @page {
+      size: A4 portrait;
+      margin: 0;
+    }
+
+    @media print {
+      .no-print {
+        display: none !important;
+      }
+
+      html, body {
+        width: 210mm;
+        height: 297mm;
+        background: #ffffff !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+
+      .page {
+        width: 210mm !important;
+        height: 297mm !important;
+        max-height: 297mm !important;
+        padding: 10mm 16mm 10mm 16mm !important;
+        box-shadow: none !important;
+        border: none !important;
+        margin: 0 !important;
+        overflow: hidden !important;
+        page-break-after: avoid !important;
+        page-break-inside: avoid !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="screen-toolbar no-print">
+    <div>
+      <span class="badge">Master Template 1</span>
+      <span style="margin-left: 8px; font-weight: 500;">Digital Media &amp; Visual Designer</span>
+    </div>
+    <button class="print-btn" onclick="window.print()">
+      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"></polyline><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path><rect x="6" y="14" width="12" height="8"></rect></svg>
+      Print / PDF
+    </button>
+  </div>
+
+  <div class="page">
+    
+    <header class="header-container">
+      <div class="name-block">
+        <h1>chen<br>yongliang</h1>
+        <div class="name-sub">
+          <span class="cn-name">陈泳梁</span>
+          <span class="role-subtitle">/ DIGITAL MEDIA &amp; VISUAL DESIGNER</span>
+        </div>
+      </div>
+    </header>
+
+    <div class="content-grid">
+      
+      <aside class="left-col">
+        
+        <section class="section-block">
+          <h2 class="section-title">Profile</h2>
+          <p class="profile-text">
+            Digital Media and Visual Designer pursuing an M.A. in Media Art &amp; Design at Bauhaus-Universität Weimar (following a B.A. in Digital Media at HfK Bremen). Focused on clean interface layout, visual asset production, photography, and interactive prototyping. Experienced in structured, detail-oriented execution using Figma, Adobe Creative Cloud, Blender, and TouchDesigner.
+          </p>
+        </section>
+
+        <section class="section-block">
+          <h2 class="section-title">Technical Skills</h2>
+          
+          <div class="skill-group">
+            <div class="skill-label">Core Design</div>
+            <div class="skill-items">Figma, ProtoPie, Adobe CC (Photoshop, Illustrator, InDesign, Premiere Pro, After Effects), Blender, Wireframing, Visual Layout</div>
+          </div>
+
+          <div class="skill-group">
+            <div class="skill-label">Conceptual Prototyping &amp; Media Exploration</div>
+            <div class="skill-items">HTML/CSS, JavaScript/p5.js, Processing, Python, TouchDesigner, Arduino/ESP32</div>
+          </div>
+
+          <div class="skill-group">
+            <div class="skill-label">Photography &amp; Media Production</div>
+            <div class="skill-items">Architectural, street &amp; portrait photography, image retouching, video editing, projection mapping</div>
+          </div>
+        </section>
+
+        <section class="section-block">
+          <h2 class="section-title">Languages</h2>
+          <div class="info-item"><strong>Chinese</strong> <span>Native</span></div>
+          <div class="info-item"><strong>English</strong> <span>C1</span></div>
+          <div class="info-item"><strong>German</strong> <span>B2</span></div>
+          <div class="info-item"><strong>Japanese</strong> <span>N1</span></div>
+        </section>
+
+        <section class="section-block">
+          <h2 class="section-title">Contact</h2>
+          <div class="info-item"><strong>Location</strong> <span>Weimar, Germany (Open to Hybrid / Remote)</span></div>
+          <div class="info-item"><strong>Phone</strong> <span>+49 (0)152 03524073</span></div>
+          <div class="info-item"><strong>Email</strong> <a href="mailto:yongliang.chen@uni-weimar.de">yongliang.chen@uni-weimar.de</a></div>
+          <div class="info-item"><strong>Web</strong> <a href="https://ylianchen.github.io" target="_blank">ylianchen.github.io</a></div>
+          <div class="info-item"><strong>GitHub</strong> <a href="https://github.com/ylianchen" target="_blank">github.com/ylianchen</a></div>
+        </section>
+
+      </aside>
+
+      <main class="right-col">
+        
+        <section class="section-block">
+          <h2 class="section-title">Work Experience</h2>
+
+          <div class="entry">
+            <div class="entry-header">
+              <div class="entry-title">Japanese Language Instructor</div>
+              <div class="entry-meta">Sprachschule Aktiv Bremen <span class="divider">|</span> 2023 — 2026</div>
+            </div>
+            <ul class="entry-bullets">
+              <li>Designed and taught structured Japanese language courses (levels A1–C1) for adult learners and small groups in Germany.</li>
+              <li>Developed clear, systematic grammar and vocabulary learning materials tailored to German- and English-speaking students.</li>
+            </ul>
+          </div>
+
+          <div class="entry">
+            <div class="entry-header">
+              <div class="entry-title">Digital Media Artist &amp; Visual Designer</div>
+              <div class="entry-meta">Independent Practice & Academic Projects, Bremen &amp; Weimar <span class="divider">|</span> 2020 — Present</div>
+            </div>
+            <ul class="entry-bullets">
+              <li>Produced visual assets, architectural/portrait photography, image retouching, and layout designs for exhibitions and digital publications.</li>
+              <li>Created web interface prototypes and screen-based interactive media works using Figma, Adobe CC, and HTML/CSS.</li>
+              <li>Conceived and set up 6+ media installations combining projection mapping and sensor-based visual feedback.</li>
+            </ul>
+          </div>
+
+          <div class="entry">
+            <div class="entry-header">
+              <div class="entry-title">Creative Assistant</div>
+              <div class="entry-meta">Hafnia Foundation, Xiamen / Valparaíso <span class="divider">|</span> 2020</div>
+            </div>
+            <ul class="entry-bullets">
+              <li>Assisted international art production with bilingual written translation, visual documentation, and digital archive organization.</li>
+            </ul>
+          </div>
+
+          <div class="entry">
+            <div class="entry-header">
+              <div class="entry-title">Academic Assistant — Digital Media Arts</div>
+              <div class="entry-meta">ICI, Xiamen University <span class="divider">|</span> 2019 — 2020</div>
+            </div>
+            <ul class="entry-bullets">
+              <li>Assisted teaching in interaction design, creative coding, and digital prototyping; mentored undergraduate studio projects.</li>
+            </ul>
+          </div>
+        </section>
+
+        <section class="section-block">
+          <h2 class="section-title">Education</h2>
+
+          <div class="edu-entry">
+            <div class="edu-title">MA, Mediengestaltung (Media Art &amp; Design)</div>
+            <div class="edu-meta">Bauhaus-Universität Weimar <span class="divider">|</span> 2025 — Present</div>
+          </div>
+
+          <div class="edu-entry">
+            <div class="edu-title">BA, Digital Media</div>
+            <div class="edu-meta">Hochschule für Künste Bremen <span class="divider">|</span> 2020 — 2025</div>
+          </div>
+
+          <div class="edu-entry">
+            <div class="edu-title">BA, Digital Media Arts</div>
+            <div class="edu-meta">Xiamen University <span class="divider">|</span> 2015 — 2019</div>
+          </div>
+        </section>
+
+        <section class="section-block">
+          <h2 class="section-title">Selected Projects &amp; Media Works</h2>
+
+          <div class="project-entry">
+            <strong class="project-title">Abyss Archive</strong> <span class="project-year">(2026)</span> <span class="project-sep">—</span> <span class="project-desc">Custom retro desktop web UI design, information layout &amp; TouchDesigner visual projection.</span>
+          </div>
+
+          <div class="project-entry">
+            <strong class="project-title">Contour Study</strong> <span class="project-year">(2021)</span> <span class="project-sep">—</span> <span class="project-desc">Architectural photography investigation &amp; 3D digital form reconstruction animation.</span>
+          </div>
+
+          <div class="project-entry">
+            <strong class="project-title">Iterative Live</strong> <span class="project-year">(2023)</span> <span class="project-sep">—</span> <span class="project-desc">Real-time motion tracking &amp; prompt-based generative visual projection system.</span>
+          </div>
+
+          <div class="project-entry">
+            <strong class="project-title">Polytope XIa</strong> <span class="project-year">(2023)</span> <span class="project-sep">—</span> <span class="project-desc">Site-specific audiovisual spatial composition &amp; multi-projector mapping in Bremen.</span>
+          </div>
+
+          <div class="project-entry">
+            <strong class="project-title">Road Rage</strong> <span class="project-year">(2021)</span> &amp; <strong class="project-title">The Window</strong> <span class="project-year">(2018)</span> <span class="project-sep">—</span> <span class="project-desc">Playable 2D browser games focusing on UI feedback, pixel/vector graphics &amp; game mechanics.</span>
+          </div>
+
+          <div class="project-entry">
+            <strong class="project-title">SEED</strong> <span class="project-year">(2019)</span> <span class="project-sep">—</span> <span class="project-desc">Interactive game installation (university capstone project) exploring environmental visual storytelling.</span>
+          </div>
+        </section>
+
+      </main>
+
+    </div>
+
+    <footer class="cv-footer">
+      <span>Chen Yongliang · Curriculum Vitae</span>
+      <span>ylianchen.github.io</span>
+    </footer>
+
+  </div>
+
+</body>
+</html>

@@ -34,10 +34,10 @@
 
   <main>
     <div class="gallery-tabs" role="tablist">
-      <button class="gallery-tab active" data-target="urban" onclick="switchCategory('urban')">
+      <button class="gallery-tab" data-target="urban" onclick="switchCategory('urban')">
         Urban &amp; Architecture <span class="tab-count">(16)</span>
       </button>
-      <button class="gallery-tab" data-target="portrait" onclick="switchCategory('portrait')">
+      <button class="gallery-tab active" data-target="portrait" onclick="switchCategory('portrait')">
         Portraits &amp; Performance <span class="tab-count">(9)</span>
       </button>
       <button class="gallery-tab" data-target="land" onclick="switchCategory('land')">
@@ -48,7 +48,7 @@
     <div class="slideshow-container" id="slideshow">
       <!-- Urban & Architecture (16 slides) -->
       <div class="mySlides fade" data-category="urban">
-        <img src="resource/img/photography/urban_01.jpg" alt="Urban & Architecture 1" loading="eager">
+        <img src="resource/img/photography/urban_01.jpg" alt="Urban & Architecture 1" loading="lazy">
       </div>
       <div class="mySlides fade" data-category="urban">
         <img src="resource/img/photography/urban_02.jpg" alt="Urban & Architecture 2" loading="lazy">
@@ -98,7 +98,7 @@
 
       <!-- Portraits & Performance (9 slides) -->
       <div class="mySlides fade" data-category="portrait">
-        <img src="resource/img/photography/portrait_01.jpg" alt="Portraits & Performance 1" loading="lazy">
+        <img src="resource/img/photography/portrait_01.jpg" alt="Portraits & Performance 1" loading="eager">
       </div>
       <div class="mySlides fade" data-category="portrait">
         <img src="resource/img/photography/portrait_02.jpg" alt="Portraits & Performance 2" loading="lazy">
@@ -148,13 +148,13 @@
 
     <div class="button">
       <button class="w3-button" id="prev-btn" onclick="plusSlides(-1)" aria-label="Previous image">PREV</button>
-      <span id="slide-counter" aria-live="polite">01 / 16</span>
+      <span id="slide-counter" aria-live="polite">01 / 09</span>
       <button class="w3-button" id="next-btn" onclick="plusSlides(1)" aria-label="Next image">NEXT</button>
     </div>
   </main>
 
   <script>
-    let currentCategory = 'urban';
+    let currentCategory = 'portrait';
     let slideIndex = 1;
 
     // Track position per category so returning to a category keeps your place
@@ -170,7 +170,7 @@
 
     function switchCategory(catKey, pushHash = true) {
       if (!categoryIndices.hasOwnProperty(catKey)) {
-        catKey = 'urban';
+        catKey = 'portrait';
       }
       currentCategory = catKey;
       slideIndex = categoryIndices[catKey] || 1;
@@ -224,13 +224,13 @@
       }
     }
 
-    // Initialize from URL hash or default to 'urban'
+    // Initialize from URL hash or default to 'portrait'
     function initGallery() {
       const hash = window.location.hash.replace('#', '').toLowerCase();
       if (hash && categoryIndices.hasOwnProperty(hash)) {
         switchCategory(hash, false);
       } else {
-        switchCategory('urban', false);
+        switchCategory('portrait', false);
       }
     }
 

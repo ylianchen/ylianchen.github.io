@@ -1,0 +1,185 @@
+/* ==========================================================================
+   Work Gallery Layout Template (24-Column Editorial Grid)
+   Inspired by single-column editorial grid spacing & visual rhythm.
+   Scoped strictly to .work-gallery-grid; preserves existing header & fonts.
+   ========================================================================== */
+
+.work-gallery-grid {
+  width: 100%;
+  padding-top: 6%;
+  padding-bottom: 10%;
+}
+
+.work-gallery-row {
+  margin-bottom: 10%;
+}
+
+.work-gallery-row.row-space-lg {
+  margin-bottom: 14%;
+}
+
+.work-gallery-row:last-child {
+  margin-bottom: 0;
+}
+
+.work-col {
+  min-width: 0;
+}
+
+/* Thumbnail Card */
+.work-thumb {
+  display: block;
+  text-decoration: none;
+  color: inherit;
+}
+
+.work-thumb:hover {
+  opacity: 1;
+  color: inherit;
+}
+
+.work-thumb-media {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  background-color: transparent;
+}
+
+.work-thumb-media img {
+  display: block;
+  width: 100%;
+  height: auto;
+  transition: filter 400ms ease-out;
+}
+
+.work-thumb:hover .work-thumb-media img {
+  filter: brightness(0.8);
+}
+
+/* Centered Title Below Image */
+.work-thumb-caption {
+  margin-top: 21px;
+  text-align: center;
+}
+
+.work-thumb-title {
+  display: block;
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  font-size: clamp(22px, 2.4vw, 35px);
+  line-height: 1.2;
+  color: #171717;
+  transition: opacity 400ms ease-out;
+}
+
+.work-thumb:hover .work-thumb-title {
+  opacity: 0.7;
+}
+
+/* Desktop 24-Column Grid (>= 801px)
+   24 content tracks (minmax(0, 1fr)) separated by 23 1% gutters + 0% outer tracks.
+   colstart-N = 2 * N + 2, colend-M = 2 * M + 1 (where M = start + span). */
+@media (min-width: 801px) {
+  .work-gallery-row-inner {
+    display: grid;
+    grid-template-columns:
+      0%
+      minmax(0, 1fr) 1% minmax(0, 1fr) 1% minmax(0, 1fr) 1% minmax(0, 1fr) 1%
+      minmax(0, 1fr) 1% minmax(0, 1fr) 1% minmax(0, 1fr) 1% minmax(0, 1fr) 1%
+      minmax(0, 1fr) 1% minmax(0, 1fr) 1% minmax(0, 1fr) 1% minmax(0, 1fr) 1%
+      minmax(0, 1fr) 1% minmax(0, 1fr) 1% minmax(0, 1fr) 1% minmax(0, 1fr) 1%
+      minmax(0, 1fr) 1% minmax(0, 1fr) 1% minmax(0, 1fr) 1% minmax(0, 1fr) 1%
+      minmax(0, 1fr) 1% minmax(0, 1fr) 1% minmax(0, 1fr) 1% minmax(0, 1fr)
+      0%;
+    align-items: start;
+  }
+
+  .colstart-0  { grid-column-start: 2; }
+  .colstart-1  { grid-column-start: 4; }
+  .colstart-2  { grid-column-start: 6; }
+  .colstart-3  { grid-column-start: 8; }
+  .colstart-4  { grid-column-start: 10; }
+  .colstart-5  { grid-column-start: 12; }
+  .colstart-6  { grid-column-start: 14; }
+  .colstart-7  { grid-column-start: 16; }
+  .colstart-8  { grid-column-start: 18; }
+  .colstart-9  { grid-column-start: 20; }
+  .colstart-10 { grid-column-start: 22; }
+  .colstart-11 { grid-column-start: 24; }
+  .colstart-12 { grid-column-start: 26; }
+  .colstart-13 { grid-column-start: 28; }
+  .colstart-14 { grid-column-start: 30; }
+  .colstart-15 { grid-column-start: 32; }
+  .colstart-16 { grid-column-start: 34; }
+  .colstart-17 { grid-column-start: 36; }
+  .colstart-18 { grid-column-start: 38; }
+  .colstart-19 { grid-column-start: 40; }
+  .colstart-20 { grid-column-start: 42; }
+  .colstart-21 { grid-column-start: 44; }
+  .colstart-22 { grid-column-start: 46; }
+  .colstart-23 { grid-column-start: 48; }
+
+  .colend-1  { grid-column-end: 3; }
+  .colend-2  { grid-column-end: 5; }
+  .colend-3  { grid-column-end: 7; }
+  .colend-4  { grid-column-end: 9; }
+  .colend-5  { grid-column-end: 11; }
+  .colend-6  { grid-column-end: 13; }
+  .colend-7  { grid-column-end: 15; }
+  .colend-8  { grid-column-end: 17; }
+  .colend-9  { grid-column-end: 19; }
+  .colend-10 { grid-column-end: 21; }
+  .colend-11 { grid-column-end: 23; }
+  .colend-12 { grid-column-end: 25; }
+  .colend-13 { grid-column-end: 27; }
+  .colend-14 { grid-column-end: 29; }
+  .colend-15 { grid-column-end: 31; }
+  .colend-16 { grid-column-end: 33; }
+  .colend-17 { grid-column-end: 35; }
+  .colend-18 { grid-column-end: 37; }
+  .colend-19 { grid-column-end: 39; }
+  .colend-20 { grid-column-end: 41; }
+  .colend-21 { grid-column-end: 43; }
+  .colend-22 { grid-column-end: 45; }
+  .colend-23 { grid-column-end: 47; }
+  .colend-24 { grid-column-end: 49; }
+}
+
+/* Mobile 12-Column Grid (<= 800px) */
+@media (max-width: 800px) {
+  .work-gallery-grid {
+    padding-top: 5%;
+    padding-bottom: 16%;
+  }
+
+  .work-gallery-row,
+  .work-gallery-row.row-space-lg {
+    margin-bottom: 25%;
+  }
+
+  .work-gallery-row:last-child {
+    margin-bottom: 0;
+  }
+
+  .work-gallery-row-inner {
+    display: grid;
+    grid-template-columns:
+      2%
+      minmax(0, 1fr) 1% minmax(0, 1fr) 1% minmax(0, 1fr) 1% minmax(0, 1fr) 1%
+      minmax(0, 1fr) 1% minmax(0, 1fr) 1% minmax(0, 1fr) 1% minmax(0, 1fr) 1%
+      minmax(0, 1fr) 1% minmax(0, 1fr) 1% minmax(0, 1fr) 1% minmax(0, 1fr)
+      2%;
+  }
+
+  .work-gallery-row-inner > .work-col {
+    grid-column: 2 / 25;
+  }
+
+  .work-thumb-caption {
+    margin-top: 14px;
+  }
+
+  .work-thumb-title {
+    font-size: 20px;
+  }
+}

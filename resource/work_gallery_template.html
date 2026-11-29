@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>YCHen — Work Gallery Template</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/work_gallery.css">
+</head>
+<body>
+
+  <header>
+    <nav id="nav">
+      <div id="headerbox_left">
+        <div id="n_logo" class="headerelement">
+          <a href="../index.html"><img src="img/logo/logo.png" class="logo-img" alt="YCH Logo"></a>
+        </div>
+        <div id="my_name" class="headerelement">
+          <a href="../index.html">Y.Liang Chen</a>
+        </div>
+      </div>
+      <div id="headerbox">
+        <div id="n_photography" class="headerelement">
+          <a href="../index.html">photography</a>
+        </div>
+        <div id="n_work" class="headerelement active">
+          <a href="../work.html">work</a>
+        </div>
+        <div id="n_about" class="headerelement">
+          <a href="../about.html">About</a>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <!--
+    Work Gallery Template (24-Column Editorial Layout)
+    ================================================
+    How to place items on desktop (>= 801px):
+      - colstart-N : starting column (0..23)
+      - colend-M   : ending column boundary (1..24), so span = M - N
+    Common presets:
+      - Wide centered (18/24 cols)   : colstart-3 colend-21
+      - Medium centered (14/24 cols) : colstart-5 colend-19
+      - Half centered (12/24 cols)   : colstart-6 colend-18
+      - Compact centered (10/24 cols): colstart-7 colend-17
+      - Asymmetric offset example    : colstart-6 colend-17 (11/24 cols)
+    Vertical spacing between rows:
+      - Default (.work-gallery-row)  : 10% bottom margin
+      - Larger (.row-space-lg)       : 14% bottom margin
+    Mobile (<= 800px) automatically switches to full 12-col width with 25% row spacing.
+  -->
+  <main class="work-gallery-grid" id="work-gallery">
+
+    <!-- Preset 1: Wide Centered Row (18/24 columns) -->
+    <section class="work-gallery-row">
+      <div class="work-gallery-row-inner">
+        <div class="work-col colstart-3 colend-21">
+          <a class="work-thumb" href="#">
+            <div class="work-thumb-media">
+              <img src="img/thumbnail/9_4.jpg" alt="Work Title 1" width="1267" height="951" loading="eager">
+            </div>
+            <div class="work-thumb-caption">
+              <span class="work-thumb-title">Work Title 1 (18 cols)</span>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Preset 2: Half Centered Row (12/24 columns) -->
+    <section class="work-gallery-row">
+      <div class="work-gallery-row-inner">
+        <div class="work-col colstart-6 colend-18">
+          <a class="work-thumb" href="#">
+            <div class="work-thumb-media">
+              <img src="img/thumbnail/8.jpg" alt="Work Title 2" width="1200" height="1200" loading="lazy">
+            </div>
+            <div class="work-thumb-caption">
+              <span class="work-thumb-title">Work Title 2 (12 cols)</span>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Preset 3: Medium Centered Row with Larger Spacing (14/24 columns) -->
+    <section class="work-gallery-row row-space-lg">
+      <div class="work-gallery-row-inner">
+        <div class="work-col colstart-5 colend-19">
+          <a class="work-thumb" href="#">
+            <div class="work-thumb-media">
+              <img src="img/thumbnail/1_1.JPG" alt="Work Title 3" width="1800" height="1200" loading="lazy">
+            </div>
+            <div class="work-thumb-caption">
+              <span class="work-thumb-title">Work Title 3 (14 cols)</span>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Preset 4: Compact Centered Row (10/24 columns) -->
+    <section class="work-gallery-row row-space-lg">
+      <div class="work-gallery-row-inner">
+        <div class="work-col colstart-7 colend-17">
+          <a class="work-thumb" href="#">
+            <div class="work-thumb-media">
+              <img src="img/thumbnail/3.jpg" alt="Work Title 4" width="480" height="480" loading="lazy">
+            </div>
+            <div class="work-thumb-caption">
+              <span class="work-thumb-title">Work Title 4 (10 cols)</span>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+</body>
+</html>

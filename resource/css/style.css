@@ -184,6 +184,24 @@ footer {
   color: #171717;
 }
 
+/* About Page Spacing */
+.about-block {
+  margin: 8vh auto 60px auto;
+}
+
+.about-block #myHead {
+  margin: 0 auto;
+}
+
+.about-block .text {
+  margin-top: 56px;
+}
+
+.about-page footer {
+  margin-top: 64px;
+  padding: 20px 0 48px 0;
+}
+
 /* Photography Category Navigation */
 .gallery-tabs {
   display: flex;
@@ -377,6 +395,14 @@ button.w3-button:hover {
     padding-left: 0;
     padding-right: 0;
     font-size: 13px;
+  }
+
+  .about-block {
+    margin: 40px auto 32px auto;
+  }
+
+  .about-block .text {
+    margin-top: 36px;
   }
 }
 

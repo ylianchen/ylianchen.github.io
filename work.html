@@ -41,185 +41,232 @@
   </nav>
 </header>
 
-<main class="work-gallery-grid" id="work-gallery">
+<main class="work-accordion" id="work-gallery">
 
-  <!-- 1. Abyss Archive (2026) -->
-  <section class="work-gallery-row">
-    <div class="work-gallery-row-inner">
-      <div class="work-col colstart-3 colend-21">
-        <a class="work-thumb" href="resource/AbyssArchive.html">
-          <div class="work-thumb-media">
-            <img src="resource/img/thumbnail/9_4.jpg" alt="Abyss Archive" width="1267" height="951" loading="eager">
-          </div>
-          <div class="work-thumb-caption">
-            <span class="work-thumb-title">Abyss Archive</span>
-          </div>
-        </a>
+  <!-- Category 1: Installation (Expanded by default) -->
+  <section class="work-category is-open" data-category="installation">
+    <button type="button" class="work-category-toggle" id="toggle-installation" aria-expanded="true" aria-controls="panel-installation">
+      <span class="work-category-label">Installation <span class="work-category-count">(6)</span></span>
+      <span class="work-category-icon" aria-hidden="true"></span>
+    </button>
+    <div class="work-category-panel" id="panel-installation" role="region" aria-labelledby="toggle-installation" aria-hidden="false">
+      <div class="work-grid-2col">
+
+        <!-- 1. Abyss Archive (2026) -->
+        <article class="work-col">
+          <a class="work-thumb" href="resource/AbyssArchive.html">
+            <div class="work-thumb-media">
+              <img src="resource/img/thumbnail/9_4.jpg" alt="Abyss Archive" width="1267" height="951" loading="eager">
+            </div>
+            <div class="work-thumb-caption">
+              <span class="work-thumb-title">Abyss Archive</span>
+            </div>
+          </a>
+        </article>
+
+        <!-- 2. Screaming Minerals (2024) -->
+        <article class="work-col">
+          <a class="work-thumb" href="resource/screamingMinerals.html">
+            <div class="work-thumb-media">
+              <img src="resource/img/thumbnail/8.jpg" alt="Screaming Minerals" width="1200" height="1200" loading="eager">
+            </div>
+            <div class="work-thumb-caption">
+              <span class="work-thumb-title">Screaming Minerals</span>
+            </div>
+          </a>
+        </article>
+
+        <!-- 3. Iterative Live (2023) -->
+        <article class="work-col">
+          <a class="work-thumb" href="resource/IterativeLive.html">
+            <div class="work-thumb-media">
+              <img src="resource/img/thumbnail/7_3.jpg" alt="Iterative Live" width="1800" height="1200" loading="lazy">
+            </div>
+            <div class="work-thumb-caption">
+              <span class="work-thumb-title">Iterative Live</span>
+            </div>
+          </a>
+        </article>
+
+        <!-- 4. Polytope XIa (2023) -->
+        <article class="work-col">
+          <a class="work-thumb" href="resource/PolytopeXIa.html">
+            <div class="work-thumb-media">
+              <img src="resource/img/thumbnail/1_1.JPG" alt="Polytope XIa" width="1800" height="1200" loading="lazy">
+            </div>
+            <div class="work-thumb-caption">
+              <span class="work-thumb-title">Polytope XIa</span>
+            </div>
+          </a>
+        </article>
+
+        <!-- 5. Artificial Eclipse (2022) -->
+        <article class="work-col">
+          <a class="work-thumb" href="resource/Artificialeclipse.html">
+            <div class="work-thumb-media">
+              <img src="resource/img/thumbnail/3.jpg" alt="Artificial Eclipse" width="480" height="480" loading="lazy">
+            </div>
+            <div class="work-thumb-caption">
+              <span class="work-thumb-title">Artificial Eclipse</span>
+            </div>
+          </a>
+        </article>
+
+        <!-- 6. SEED (2019) -->
+        <article class="work-col">
+          <a class="work-thumb" href="resource/SEED.html">
+            <div class="work-thumb-media">
+              <img src="resource/img/thumbnail/6_2.png" alt="SEED" width="1074" height="983" loading="lazy">
+            </div>
+            <div class="work-thumb-caption">
+              <span class="work-thumb-title">SEED</span>
+            </div>
+          </a>
+        </article>
+
       </div>
     </div>
   </section>
 
-  <!-- 2. ScreamingMinerals (2024) -->
-  <section class="work-gallery-row">
-    <div class="work-gallery-row-inner">
-      <div class="work-col colstart-6 colend-18">
-        <a class="work-thumb" href="resource/screamingMinerals.html">
-          <div class="work-thumb-media">
-            <img src="resource/img/thumbnail/8.jpg" alt="ScreamingMinerals" width="1200" height="1200" loading="eager">
-          </div>
-          <div class="work-thumb-caption">
-            <span class="work-thumb-title">ScreamingMinerals</span>
-          </div>
-        </a>
-      </div>
-    </div>
-  </section>
+  <!-- Category 2: Performance & Video Games (Collapsed by default) -->
+  <section class="work-category" data-category="performance-games">
+    <button type="button" class="work-category-toggle" id="toggle-performance-games" aria-expanded="false" aria-controls="panel-performance-games">
+      <span class="work-category-label">Performance &amp; Video Games <span class="work-category-count">(5)</span></span>
+      <span class="work-category-icon" aria-hidden="true"></span>
+    </button>
+    <div class="work-category-panel" id="panel-performance-games" role="region" aria-labelledby="toggle-performance-games" aria-hidden="true" inert>
+      <div class="work-grid-2col">
 
-  <!-- 3. Iterative Live (2023) -->
-  <section class="work-gallery-row">
-    <div class="work-gallery-row-inner">
-      <div class="work-col colstart-3 colend-21">
-        <a class="work-thumb" href="resource/IterativeLive.html">
-          <div class="work-thumb-media">
-            <img src="resource/img/thumbnail/7_3.jpg" alt="Iterative Live" width="1800" height="1200" loading="lazy">
-          </div>
-          <div class="work-thumb-caption">
-            <span class="work-thumb-title">Iterative Live</span>
-          </div>
-        </a>
-      </div>
-    </div>
-  </section>
+        <!-- 1. SA(f)E SPACE (2022) -->
+        <article class="work-col">
+          <a class="work-thumb" href="resource/SS.html">
+            <div class="work-thumb-media">
+              <img src="resource/img/thumbnail/2_2.jpg" alt="SA(f)E SPACE" width="1405" height="893" loading="lazy">
+            </div>
+            <div class="work-thumb-caption">
+              <span class="work-thumb-title">SA(f)E SPACE</span>
+            </div>
+          </a>
+        </article>
 
-  <!-- 4. Polytope XIa (2023) -->
-  <section class="work-gallery-row">
-    <div class="work-gallery-row-inner">
-      <div class="work-col colstart-5 colend-19">
-        <a class="work-thumb" href="resource/PolytopeXIa.html">
-          <div class="work-thumb-media">
-            <img src="resource/img/thumbnail/1_1.JPG" alt="Polytope XIa" width="1800" height="1200" loading="lazy">
-          </div>
-          <div class="work-thumb-caption">
-            <span class="work-thumb-title">Polytope XIa</span>
-          </div>
-        </a>
-      </div>
-    </div>
-  </section>
+        <!-- 2. Road Rage (2021) -->
+        <article class="work-col">
+          <a class="work-thumb" href="resource/roadrage.html">
+            <div class="work-thumb-media">
+              <img class="pos-top" src="resource/img/thumbnail/3.1.jpg" alt="Road Rage" width="673" height="675" loading="lazy">
+            </div>
+            <div class="work-thumb-caption">
+              <span class="work-thumb-title">Road Rage</span>
+            </div>
+          </a>
+        </article>
 
-  <!-- 5. SA(f)E SPACE (2022) -->
-  <section class="work-gallery-row">
-    <div class="work-gallery-row-inner">
-      <div class="work-col colstart-3 colend-21">
-        <a class="work-thumb" href="resource/SS.html">
-          <div class="work-thumb-media">
-            <img src="resource/img/thumbnail/2_2.jpg" alt="SA(f)E SPACE" width="1405" height="893" loading="lazy">
-          </div>
-          <div class="work-thumb-caption">
-            <span class="work-thumb-title">SA(f)E SPACE</span>
-          </div>
-        </a>
-      </div>
-    </div>
-  </section>
+        <!-- 3. Contour Study (2021) -->
+        <article class="work-col">
+          <a class="work-thumb" href="resource/ContourStudy.html">
+            <div class="work-thumb-media">
+              <img src="resource/img/thumbnail/4.jpg" alt="Contour Study" width="480" height="480" loading="lazy">
+            </div>
+            <div class="work-thumb-caption">
+              <span class="work-thumb-title">Contour Study</span>
+            </div>
+          </a>
+        </article>
 
-  <!-- 6. Artificial Eclipse (2022) -->
-  <section class="work-gallery-row row-space-lg">
-    <div class="work-gallery-row-inner">
-      <div class="work-col colstart-7 colend-17">
-        <a class="work-thumb" href="resource/Artificialeclipse.html">
-          <div class="work-thumb-media">
-            <img src="resource/img/thumbnail/3.jpg" alt="Artificial Eclipse" width="480" height="480" loading="lazy">
-          </div>
-          <div class="work-thumb-caption">
-            <span class="work-thumb-title">Artificial Eclipse</span>
-          </div>
-        </a>
-      </div>
-    </div>
-  </section>
+        <!-- 4. Naked Container (2020) -->
+        <article class="work-col">
+          <a class="work-thumb" href="resource/NakedContainer.html">
+            <div class="work-thumb-media">
+              <img src="resource/img/thumbnail/5_1.png" alt="Naked Container" width="1440" height="864" loading="lazy">
+            </div>
+            <div class="work-thumb-caption">
+              <span class="work-thumb-title">Naked Container</span>
+            </div>
+          </a>
+        </article>
 
-  <!-- 7. Road Rage (2021) -->
-  <section class="work-gallery-row row-space-lg">
-    <div class="work-gallery-row-inner">
-      <div class="work-col colstart-6 colend-18">
-        <a class="work-thumb" href="resource/roadrage.html">
-          <div class="work-thumb-media">
-            <img src="resource/img/thumbnail/3.1.jpg" alt="Road Rage" width="673" height="675" loading="lazy">
-          </div>
-          <div class="work-thumb-caption">
-            <span class="work-thumb-title">Road Rage</span>
-          </div>
-        </a>
-      </div>
-    </div>
-  </section>
+        <!-- 5. The Window (2018) -->
+        <article class="work-col">
+          <a class="work-thumb" href="resource/thewindow.html">
+            <div class="work-thumb-media">
+              <img class="pos-top" src="resource/img/thumbnail/10.jpg" alt="The Window" width="704" height="704" loading="lazy">
+            </div>
+            <div class="work-thumb-caption">
+              <span class="work-thumb-title">The Window</span>
+            </div>
+          </a>
+        </article>
 
-  <!-- 8. Contour Study (2021) -->
-  <section class="work-gallery-row row-space-lg">
-    <div class="work-gallery-row-inner">
-      <div class="work-col colstart-7 colend-17">
-        <a class="work-thumb" href="resource/ContourStudy.html">
-          <div class="work-thumb-media">
-            <img src="resource/img/thumbnail/4.jpg" alt="Contour Study" width="480" height="480" loading="lazy">
-          </div>
-          <div class="work-thumb-caption">
-            <span class="work-thumb-title">Contour Study</span>
-          </div>
-        </a>
-      </div>
-    </div>
-  </section>
-
-  <!-- 9. Naked Container (2020) -->
-  <section class="work-gallery-row row-space-lg">
-    <div class="work-gallery-row-inner">
-      <div class="work-col colstart-3 colend-21">
-        <a class="work-thumb" href="resource/NakedContainer.html">
-          <div class="work-thumb-media">
-            <img src="resource/img/thumbnail/5_1.png" alt="Naked Container" width="1440" height="864" loading="lazy">
-          </div>
-          <div class="work-thumb-caption">
-            <span class="work-thumb-title">Naked Container</span>
-          </div>
-        </a>
-      </div>
-    </div>
-  </section>
-
-  <!-- 10. SEED (2019) -->
-  <section class="work-gallery-row row-space-lg">
-    <div class="work-gallery-row-inner">
-      <div class="work-col colstart-5 colend-19">
-        <a class="work-thumb" href="resource/SEED.html">
-          <div class="work-thumb-media">
-            <img src="resource/img/thumbnail/6_2.png" alt="SEED" width="1074" height="983" loading="lazy">
-          </div>
-          <div class="work-thumb-caption">
-            <span class="work-thumb-title">SEED</span>
-          </div>
-        </a>
-      </div>
-    </div>
-  </section>
-
-  <!-- 11. The Window (2018) -->
-  <section class="work-gallery-row row-space-lg">
-    <div class="work-gallery-row-inner">
-      <div class="work-col colstart-6 colend-18">
-        <a class="work-thumb" href="resource/thewindow.html">
-          <div class="work-thumb-media">
-            <img src="resource/img/thumbnail/10.jpg" alt="The Window" width="704" height="704" loading="lazy">
-          </div>
-          <div class="work-thumb-caption">
-            <span class="work-thumb-title">The Window</span>
-          </div>
-        </a>
       </div>
     </div>
   </section>
 
 </main>
+
+<script>
+  (function () {
+    const categories = Array.from(document.querySelectorAll('.work-category'));
+
+    function setCategoryState(targetCategory, shouldOpen, updateHash = true) {
+      categories.forEach((section) => {
+        const toggle = section.querySelector('.work-category-toggle');
+        const panel = section.querySelector('.work-category-panel');
+        const open = section === targetCategory ? shouldOpen : false;
+
+        section.classList.toggle('is-open', open);
+        if (toggle) {
+          toggle.setAttribute('aria-expanded', String(open));
+        }
+        if (panel) {
+          panel.setAttribute('aria-hidden', String(!open));
+          panel.inert = !open;
+        }
+      });
+
+      if (updateHash) {
+        const nextHash = shouldOpen && targetCategory ? '#' + targetCategory.dataset.category : '';
+        if (nextHash) {
+          if (window.location.hash !== nextHash) {
+            history.replaceState(null, '', nextHash);
+          }
+        } else if (window.location.hash) {
+          history.replaceState(null, '', window.location.pathname + window.location.search);
+        }
+      }
+    }
+
+    categories.forEach((section) => {
+      const toggle = section.querySelector('.work-category-toggle');
+      if (!toggle) return;
+
+      toggle.addEventListener('click', (event) => {
+        if (event.detail > 0) {
+          toggle.blur();
+        }
+        const willOpen = !section.classList.contains('is-open');
+        const prevTop = toggle.getBoundingClientRect().top;
+
+        setCategoryState(section, willOpen, true);
+
+        const nextTop = toggle.getBoundingClientRect().top;
+        const deltaY = nextTop - prevTop;
+        if (Math.abs(deltaY) > 1) {
+          window.scrollBy(0, deltaY);
+        }
+      });
+    });
+
+    function initWorkAccordion() {
+      const hash = window.location.hash.replace('#', '').toLowerCase();
+      const matched = categories.find((sec) => sec.dataset.category === hash);
+      const defaultSection = categories[0];
+      setCategoryState(matched || defaultSection, true, false);
+    }
+
+    window.addEventListener('hashchange', initWorkAccordion);
+    initWorkAccordion();
+  })();
+</script>
 
 </body>
 </html>

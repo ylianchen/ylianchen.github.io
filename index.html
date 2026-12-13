@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>YCHen — Photography</title>
   <link rel="stylesheet" href="resource/css/style.css">
+  <link rel="stylesheet" href="resource/css/interactive.css">
 </head>
 <body>
 
@@ -147,15 +148,17 @@
     </div>
 
     <div class="button">
-      <button class="w3-button" id="prev-btn" onclick="plusSlides(-1)" aria-label="Previous image">PREV</button>
+      <button class="w3-button" id="prev-btn" onclick="plusSlides(-1)" aria-label="Previous image" data-tip="← Previous">PREV</button>
       <span id="slide-counter" aria-live="polite">01 / 09</span>
-      <button class="w3-button" id="next-btn" onclick="plusSlides(1)" aria-label="Next image">NEXT</button>
+      <button class="w3-button" id="next-btn" onclick="plusSlides(1)" aria-label="Next image" data-tip="Next →">NEXT</button>
     </div>
   </main>
 
+  <script src="resource/js/interactive.js"></script>
   <script>
     let currentCategory = 'portrait';
     let slideIndex = 1;
+    let counterTimer = 0;
 
     // Track position per category so returning to a category keeps your place
     const categoryIndices = {
@@ -168,7 +171,46 @@
       return document.querySelectorAll(`.mySlides[data-category="${cat}"]`);
     }
 
-    function switchCategory(catKey, pushHash = true) {
+    function preloadAdjacentSlides(catSlides, idx) {
+      if (!catSlides.length) return;
+      const prevIdx = (idx - 2 + catSlides.length) % catSlides.length;
+      const nextIdx = idx % catSlides.length;
+      [prevIdx, nextIdx].forEach((i) => {
+        const img = catSlides[i] && catSlides[i].querySelector('img');
+        if (img && img.loading === 'lazy') {
+          img.loading = 'eager';
+        }
+      });
+    }
+
+    function animateCounter(targetIdx, total, animate = true) {
+      const counterEl = document.getElementById('slide-counter');
+      if (!counterEl) return;
+      const targetStr = String(targetIdx).padStart(2, '0');
+      const totalStr = String(total).padStart(2, '0');
+      const finalText = `${targetStr} / ${totalStr}`;
+
+      window.clearInterval(counterTimer);
+      const motionActive = animate && window.YChenInteractive && window.YChenInteractive.isMotionOn();
+      if (!motionActive) {
+        counterEl.textContent = finalText;
+        return;
+      }
+
+      let step = 0;
+      counterTimer = window.setInterval(() => {
+        step++;
+        if (step >= 3) {
+          window.clearInterval(counterTimer);
+          counterEl.textContent = finalText;
+          return;
+        }
+        const fakeNum = ((targetIdx + step * 3) % total) + 1;
+        counterEl.textContent = `${String(fakeNum).padStart(2, '0')} / ${totalStr}`;
+      }, 38);
+    }
+
+    function switchCategory(catKey, pushHash = true, animate = true) {
       if (!categoryIndices.hasOwnProperty(catKey)) {
         catKey = 'portrait';
       }
@@ -189,14 +231,15 @@
         history.replaceState(null, '', '#' + catKey);
       }
 
-      showSlides(slideIndex);
+      showSlides(slideIndex, 1, animate);
     }
 
     function plusSlides(n) {
-      showSlides(slideIndex += n);
+      const dir = n < 0 ? -1 : 1;
+      showSlides(slideIndex += n, dir, true);
     }
 
-    function showSlides(n) {
+    function showSlides(n, direction = 1, animate = true) {
       const allSlides = document.querySelectorAll('.mySlides');
       const catSlides = getCategorySlides(currentCategory);
       const total = catSlides.length;
@@ -204,33 +247,57 @@
       if (total === 0) return;
 
       if (n > total) { slideIndex = 1; }
-      if (n < 1) { slideIndex = total; }
+      else if (n < 1) { slideIndex = total; }
+      else { slideIndex = n; }
       categoryIndices[currentCategory] = slideIndex;
 
-      // Hide all slides
+      // Hide all slides and reset directional enter classes
       allSlides.forEach(slide => {
         slide.style.display = 'none';
+        slide.classList.remove('fade', 'yc-slide-enter-next', 'yc-slide-enter-prev');
       });
 
-      // Display current slide
-      catSlides[slideIndex - 1].style.display = 'flex';
-
-      // Update counter with clean leading-zero format
-      const currentStr = String(slideIndex).padStart(2, '0');
-      const totalStr = String(total).padStart(2, '0');
-      const counterEl = document.getElementById('slide-counter');
-      if (counterEl) {
-        counterEl.textContent = `${currentStr} / ${totalStr}`;
+      // Display current slide with stepped directional wipe on user changes
+      const activeSlide = catSlides[slideIndex - 1];
+      activeSlide.style.display = 'flex';
+      if (animate && window.YChenInteractive && window.YChenInteractive.isMotionOn()) {
+        void activeSlide.offsetWidth;
+        activeSlide.classList.add(direction < 0 ? 'yc-slide-enter-prev' : 'yc-slide-enter-next');
       }
+
+      preloadAdjacentSlides(catSlides, slideIndex);
+      animateCounter(slideIndex, total, animate);
+    }
+
+    function openCurrentInLightbox() {
+      if (!window.YChenInteractive) return;
+      const catSlides = Array.from(getCategorySlides(currentCategory));
+      const items = catSlides.map((slide) => {
+        const img = slide.querySelector('img');
+        return {
+          src: img ? img.getAttribute('src') : '',
+          alt: img ? img.getAttribute('alt') || '' : '',
+          caption: img ? img.getAttribute('alt') || '' : ''
+        };
+      });
+      window.YChenInteractive.openLightbox(items, slideIndex - 1, {
+        onChange: function (newIdx) {
+          const target = newIdx + 1;
+          const dir = target < slideIndex ? -1 : 1;
+          if (target !== slideIndex) {
+            showSlides(target, dir);
+          }
+        }
+      });
     }
 
     // Initialize from URL hash or default to 'portrait'
     function initGallery() {
       const hash = window.location.hash.replace('#', '').toLowerCase();
       if (hash && categoryIndices.hasOwnProperty(hash)) {
-        switchCategory(hash, false);
+        switchCategory(hash, false, false);
       } else {
-        switchCategory('portrait', false);
+        switchCategory('portrait', false, false);
       }
     }
 
@@ -243,12 +310,20 @@
 
     initGallery();
 
+    // Click active photo to inspect in RASTER lightbox
+    const container = document.getElementById('slideshow');
+    container.setAttribute('data-tip', 'Click to inspect · ← →');
+    container.addEventListener('click', function (e) {
+      if (e.target && e.target.tagName === 'IMG') {
+        openCurrentInLightbox();
+      }
+    });
+
     // Mobile Touch Swipe Gesture Support
     let touchstartX = 0;
     let touchstartY = 0;
     let touchendX = 0;
     let touchendY = 0;
-    const container = document.getElementById('slideshow');
 
     container.addEventListener('touchstart', function(e) {
       touchstartX = e.changedTouches[0].screenX;
@@ -262,6 +337,7 @@
     }, { passive: true });
 
     function handleGesture() {
+      if (window.YChenInteractive && window.YChenInteractive.isLightboxOpen()) return;
       let deltaX = touchendX - touchstartX;
       let deltaY = touchendY - touchstartY;
       if (Math.abs(deltaX) > Math.abs(deltaY) && Math.abs(deltaX) > 30) {
@@ -275,6 +351,7 @@
 
     // Keyboard Arrow Key Navigation
     document.addEventListener('keydown', function(e) {
+      if (window.YChenInteractive && window.YChenInteractive.isLightboxOpen()) return;
       if (e.key === 'ArrowLeft') plusSlides(-1);
       if (e.key === 'ArrowRight') plusSlides(1);
     });

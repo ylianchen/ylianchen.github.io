@@ -184,22 +184,38 @@ footer {
   color: #171717;
 }
 
-/* About Page Spacing */
+/* About Page Layout (Vertically Centered Portrait) */
+body.about-page {
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+}
+
+body.about-page main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 24px 40px;
+}
+
 .about-block {
-  margin: 8vh auto 60px auto;
+  width: 100%;
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 0;
 }
 
 .about-block #myHead {
+  width: clamp(320px, 56vw, 760px);
+  max-width: 100%;
+  height: auto;
   margin: 0 auto;
 }
 
-.about-block .text {
-  margin-top: 56px;
-}
-
 .about-page footer {
-  margin-top: 64px;
-  padding: 20px 0 48px 0;
+  margin-top: 0;
+  padding: 20px 20px 48px 20px;
 }
 
 /* Photography Category Navigation */
@@ -397,12 +413,20 @@ button.w3-button:hover {
     font-size: 13px;
   }
 
-  .about-block {
-    margin: 40px auto 32px auto;
+  body.about-page main {
+    padding: 20px;
   }
 
-  .about-block .text {
-    margin-top: 36px;
+  .about-block {
+    margin: 0 auto;
+  }
+
+  .about-block #myHead {
+    width: 100%;
+  }
+
+  .about-page footer {
+    padding: 16px 20px 36px 20px;
   }
 }
 

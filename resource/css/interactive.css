@@ -1,0 +1,531 @@
+/* ==========================================================================
+   Y.Liang Chen — Stepped Raster Interactivity Layer
+   Preserves original page layouts (#ffffff / #171717 Montserrat minimalism)
+   while adding crisp stepped motion, pixel trails, wipes, tooltips, & inspect.
+   ========================================================================== */
+
+:root {
+  --yc-ink: #171717;
+  --yc-paper: #ffffff;
+  --yc-muted: #555555;
+  --yc-line: #e5e5e5;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .yc-reveal-pending,
+  .yc-reveal-shown,
+  .u-anim::after,
+  .yc-slide-enter-next,
+  .yc-slide-enter-prev {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Global Pixel Wipe Overlay (non-layout-affecting) */
+#yc-wipe-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 9999;
+  display: none;
+}
+
+#yc-wipe-canvas.is-active {
+  display: block;
+}
+
+/* Shared Floating Tooltip */
+#yc-tip {
+  position: fixed;
+  z-index: 400;
+  background-color: var(--yc-paper);
+  color: var(--yc-ink);
+  border: 1px solid var(--yc-ink);
+  padding: 4px 8px;
+  font-family: 'Montserrat', Arial, sans-serif;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  font-variant-numeric: tabular-nums;
+  pointer-events: none;
+  display: none;
+  width: max-content;
+  max-width: min(320px, calc(100vw - 16px));
+  white-space: normal;
+  line-height: 1.35;
+  border-radius: 2px;
+}
+
+#yc-tip.is-visible {
+  display: block;
+}
+
+/* Floating Corner Control: (Top) */
+.yc-corner-btn {
+  position: fixed;
+  bottom: 18px;
+  z-index: 95;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 10px;
+  background-color: rgba(255, 255, 255, 0.92);
+  color: var(--yc-muted);
+  border: 1px solid var(--yc-line);
+  border-radius: 2px;
+  font-family: 'Montserrat', Arial, sans-serif;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+  cursor: pointer;
+  user-select: none;
+  transition: background-color 140ms steps(4), color 140ms steps(4), border-color 140ms steps(4);
+}
+
+.yc-corner-btn:hover,
+.yc-corner-btn:focus-visible {
+  background-color: var(--yc-ink);
+  color: var(--yc-paper);
+  border-color: var(--yc-ink);
+  outline: none;
+}
+
+.yc-top-btn {
+  right: 40px;
+  display: none;
+}
+
+.yc-top-btn.is-visible {
+  display: inline-flex;
+}
+
+@media only screen and (max-width: 768px) {
+  .yc-corner-btn {
+    bottom: 12px;
+    padding: 4px 8px;
+    font-size: 10px;
+    letter-spacing: 1px;
+  }
+
+  .yc-top-btn {
+    right: 16px;
+  }
+}
+
+/* Stepped Animated Underline (.u-anim) */
+.u-anim {
+  position: relative;
+}
+
+.u-anim::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -2px;
+  height: 1px;
+  background-color: currentColor;
+  transform: scaleX(0);
+  transform-origin: left center;
+}
+
+html.motion-on .u-anim:hover::after,
+html.motion-on .u-anim:focus-visible::after {
+  transform: scaleX(1);
+  transition: transform 180ms steps(6);
+}
+
+html:not(.motion-on) .u-anim:hover::after,
+html:not(.motion-on) .u-anim:focus-visible::after {
+  transform: scaleX(1);
+}
+
+a.u-anim:hover {
+  opacity: 0.92;
+}
+
+/* Stepped Header Logo Micro-Jitter */
+#n_logo .logo-img {
+  will-change: transform;
+}
+
+/* Stepped Scroll-Reveal Classes */
+@keyframes ycRevealClip {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+.yc-reveal-pending {
+  opacity: 0;
+  transform: translateY(8px);
+}
+
+.yc-reveal-shown {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+html.motion-on .yc-reveal-shown {
+  transition: opacity 220ms steps(4), transform 220ms steps(4);
+}
+
+.yc-reveal-text-pending {
+  opacity: 0;
+}
+
+.yc-reveal-text-shown {
+  opacity: 1;
+}
+
+html.motion-on .yc-reveal-text-shown {
+  animation: ycRevealClip 280ms steps(8) both;
+}
+
+/* Photography Directional Stepped Slide Transitions */
+@keyframes ycSlideClipNext {
+  from {
+    clip-path: inset(0 0 0 100%);
+    opacity: 0.5;
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+    opacity: 1;
+  }
+}
+
+@keyframes ycSlideClipPrev {
+  from {
+    clip-path: inset(0 100% 0 0);
+    opacity: 0.5;
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+    opacity: 1;
+  }
+}
+
+html.motion-on .yc-slide-enter-next {
+  animation: ycSlideClipNext 260ms steps(8) both;
+}
+
+html.motion-on .yc-slide-enter-prev {
+  animation: ycSlideClipPrev 260ms steps(8) both;
+}
+
+.slideshow-container img {
+  cursor: zoom-in;
+}
+
+/* Work Gallery Card Crisp Stepped Hover Enhancements (Zero Layout Shift) */
+.work-thumb-media::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 1px solid var(--yc-ink);
+  opacity: 0;
+  pointer-events: none;
+  border-radius: 2px;
+}
+
+html.motion-on .work-thumb-media::after {
+  transition: opacity 160ms steps(4);
+}
+
+.work-thumb:hover .work-thumb-media::after,
+.work-thumb:focus-visible .work-thumb-media::after {
+  opacity: 1;
+}
+
+.work-thumb-media .yc-card-badge {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  padding: 3px 7px;
+  background-color: rgba(23, 23, 23, 0.88);
+  color: #ffffff;
+  font-family: 'Montserrat', Arial, sans-serif;
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  opacity: 0;
+  transform: translate(-3px, 3px);
+  pointer-events: none;
+  border-radius: 2px;
+}
+
+html.motion-on .work-thumb-media .yc-card-badge {
+  transition: opacity 160ms steps(4), transform 160ms steps(4);
+}
+
+.work-thumb:hover .work-thumb-media .yc-card-badge,
+.work-thumb:focus-visible .work-thumb-media .yc-card-badge {
+  opacity: 1;
+  transform: translate(0, 0);
+}
+
+.work-thumb-title {
+  position: relative;
+  display: inline-block;
+}
+
+html.motion-on .work-thumb:hover .work-thumb-title {
+  transform: translateY(-1px);
+  transition: transform 140ms steps(3), opacity 200ms steps(4);
+}
+
+/* Work Detail Click-to-Inspect Cursor */
+img.work-detail-img {
+  cursor: zoom-in;
+}
+
+html.motion-on img.work-detail-img:hover {
+  outline: 1px solid #171717;
+  outline-offset: -1px;
+}
+
+/* About Interactive Portrait Canvas Wrapper (Preserves Exact Image Dimensions) */
+.yc-portrait-wrap {
+  position: relative;
+  display: block;
+  width: fit-content;
+  max-width: 100%;
+  margin: 0 auto;
+  cursor: crosshair;
+}
+
+.yc-portrait-wrap img#myHead {
+  margin: 0 auto;
+  display: block;
+}
+
+.yc-portrait-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  border-radius: 2px;
+  pointer-events: auto;
+}
+
+/* Shared Lightbox & RASTER Resolution Scrubber Overlay */
+.yc-lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 300;
+  background-color: #ffffff;
+  color: #171717;
+  display: none;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 20px 40px 24px 40px;
+}
+
+.yc-lightbox.is-open {
+  display: flex;
+}
+
+.yc-lightbox.is-dark {
+  background-color: #171717;
+  color: #ffffff;
+}
+
+.yc-lb-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 36px;
+}
+
+.yc-lb-meta {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-family: 'Montserrat', Arial, sans-serif;
+  font-size: 11px;
+  letter-spacing: 1.6px;
+  text-transform: uppercase;
+  font-variant-numeric: tabular-nums;
+}
+
+.yc-lb-caption {
+  color: #666666;
+  max-width: 48vw;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.yc-lightbox.is-dark .yc-lb-caption {
+  color: #aaaaaa;
+}
+
+.yc-lb-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.yc-lb-btn {
+  border: 1px solid currentColor;
+  background: transparent;
+  color: inherit;
+  font-family: 'Montserrat', Arial, sans-serif;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  padding: 6px 12px;
+  border-radius: 2px;
+  cursor: pointer;
+  transition: background-color 140ms steps(4), color 140ms steps(4);
+}
+
+.yc-lb-btn:hover,
+.yc-lb-btn:focus-visible,
+.yc-lb-btn[aria-pressed="true"] {
+  background-color: #171717;
+  color: #ffffff;
+  outline: none;
+}
+
+.yc-lightbox.is-dark .yc-lb-btn:hover,
+.yc-lightbox.is-dark .yc-lb-btn:focus-visible,
+.yc-lightbox.is-dark .yc-lb-btn[aria-pressed="true"] {
+  background-color: #ffffff;
+  color: #171717;
+}
+
+.yc-lb-stage {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 14px 0;
+  overflow: hidden;
+}
+
+.yc-lb-img,
+.yc-lb-canvas {
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  border-radius: 2px;
+  user-select: none;
+}
+
+.yc-lb-canvas {
+  display: none;
+  image-rendering: pixelated;
+}
+
+.yc-lb-stage.is-raster .yc-lb-img {
+  display: none;
+}
+
+.yc-lb-stage.is-raster .yc-lb-canvas {
+  display: block;
+}
+
+html.motion-on .yc-lb-stage.is-stepping {
+  animation: ycRevealClip 220ms steps(8) both;
+}
+
+.yc-lb-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.yc-lb-nav {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.yc-lb-scrubber {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: 'Montserrat', Arial, sans-serif;
+  font-size: 11px;
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+  font-variant-numeric: tabular-nums;
+}
+
+.yc-lb-scrubber input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 130px;
+  height: 18px;
+  background: transparent;
+  cursor: pointer;
+}
+
+.yc-lb-scrubber input[type="range"]::-webkit-slider-runnable-track {
+  height: 2px;
+  background: currentColor;
+  opacity: 0.35;
+}
+
+.yc-lb-scrubber input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 12px;
+  height: 12px;
+  margin-top: -5px;
+  background: currentColor;
+  border-radius: 0;
+}
+
+.yc-lb-scrubber input[type="range"]::-moz-range-track {
+  height: 2px;
+  background: currentColor;
+  opacity: 0.35;
+}
+
+.yc-lb-scrubber input[type="range"]::-moz-range-thumb {
+  width: 12px;
+  height: 12px;
+  border: 0;
+  background: currentColor;
+  border-radius: 0;
+}
+
+.yc-lb-res-out {
+  min-width: 68px;
+  text-align: right;
+  font-weight: 600;
+}
+
+@media only screen and (max-width: 768px) {
+  .yc-lightbox {
+    padding: 14px 16px 18px 16px;
+  }
+
+  .yc-lb-caption {
+    display: none;
+  }
+
+  .yc-lb-bottom {
+    justify-content: center;
+  }
+}

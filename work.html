@@ -14,6 +14,7 @@
     <!-- Styles -->
     <link rel="stylesheet" href="resource/css/style.css">
     <link rel="stylesheet" href="resource/css/work_gallery.css">
+    <link rel="stylesheet" href="resource/css/interactive.css">
 </head>
 <body>
 
@@ -54,7 +55,7 @@
 
         <!-- 1. Abyss Archive (2026) -->
         <article class="work-col">
-          <a class="work-thumb" href="resource/AbyssArchive.html">
+          <a class="work-thumb" href="resource/AbyssArchive.html" data-year="2026" data-tip="2026 · Media Installation">
             <div class="work-thumb-media">
               <img src="resource/img/thumbnail/9_4.jpg" alt="Abyss Archive" width="1267" height="951" loading="eager">
             </div>
@@ -66,7 +67,7 @@
 
         <!-- 2. Screaming Minerals (2024) -->
         <article class="work-col">
-          <a class="work-thumb" href="resource/screamingMinerals.html">
+          <a class="work-thumb" href="resource/screamingMinerals.html" data-year="2024" data-tip="2024 · Sonic Installation">
             <div class="work-thumb-media">
               <img src="resource/img/thumbnail/8.jpg" alt="Screaming Minerals" width="1200" height="1200" loading="eager">
             </div>
@@ -78,7 +79,7 @@
 
         <!-- 3. Iterative Live (2023) -->
         <article class="work-col">
-          <a class="work-thumb" href="resource/IterativeLive.html">
+          <a class="work-thumb" href="resource/IterativeLive.html" data-year="2023" data-tip="2023 · Projection Mapping">
             <div class="work-thumb-media">
               <img src="resource/img/thumbnail/7_3.jpg" alt="Iterative Live" width="1800" height="1200" loading="lazy">
             </div>
@@ -90,7 +91,7 @@
 
         <!-- 4. Polytope XIa (2023) -->
         <article class="work-col">
-          <a class="work-thumb" href="resource/PolytopeXIa.html">
+          <a class="work-thumb" href="resource/PolytopeXIa.html" data-year="2023" data-tip="2023 · Spatial Sound & Light">
             <div class="work-thumb-media">
               <img src="resource/img/thumbnail/1_1.JPG" alt="Polytope XIa" width="1800" height="1200" loading="lazy">
             </div>
@@ -102,7 +103,7 @@
 
         <!-- 5. Artificial Eclipse (2022) -->
         <article class="work-col">
-          <a class="work-thumb" href="resource/Artificialeclipse.html">
+          <a class="work-thumb" href="resource/Artificialeclipse.html" data-year="2022" data-tip="2022 · CRT Light Installation">
             <div class="work-thumb-media">
               <img src="resource/img/thumbnail/3.jpg" alt="Artificial Eclipse" width="480" height="480" loading="lazy">
             </div>
@@ -114,7 +115,7 @@
 
         <!-- 6. SEED (2019) -->
         <article class="work-col">
-          <a class="work-thumb" href="resource/SEED.html">
+          <a class="work-thumb" href="resource/SEED.html" data-year="2019" data-tip="2019 · AR Installation">
             <div class="work-thumb-media">
               <img src="resource/img/thumbnail/6_2.png" alt="SEED" width="1074" height="983" loading="lazy">
             </div>
@@ -139,7 +140,7 @@
 
         <!-- 1. SA(f)E SPACE (2022) -->
         <article class="work-col">
-          <a class="work-thumb" href="resource/SS.html">
+          <a class="work-thumb" href="resource/SS.html" data-year="2022" data-tip="2022 · Wearable & Performance">
             <div class="work-thumb-media">
               <img src="resource/img/thumbnail/2_2.jpg" alt="SA(f)E SPACE" width="1405" height="893" loading="lazy">
             </div>
@@ -151,7 +152,7 @@
 
         <!-- 2. Road Rage (2021) -->
         <article class="work-col">
-          <a class="work-thumb" href="resource/roadrage.html">
+          <a class="work-thumb" href="resource/roadrage.html" data-year="2021" data-tip="2021 · Playable Browser Game">
             <div class="work-thumb-media">
               <img class="pos-top" src="resource/img/thumbnail/3.1.jpg" alt="Road Rage" width="673" height="675" loading="lazy">
             </div>
@@ -163,7 +164,7 @@
 
         <!-- 3. Contour Study (2021) -->
         <article class="work-col">
-          <a class="work-thumb" href="resource/ContourStudy.html">
+          <a class="work-thumb" href="resource/ContourStudy.html" data-year="2021" data-tip="2021 · Video & Architecture">
             <div class="work-thumb-media">
               <img src="resource/img/thumbnail/4.jpg" alt="Contour Study" width="480" height="480" loading="lazy">
             </div>
@@ -175,7 +176,7 @@
 
         <!-- 4. Naked Container (2020) -->
         <article class="work-col">
-          <a class="work-thumb" href="resource/NakedContainer.html">
+          <a class="work-thumb" href="resource/NakedContainer.html" data-year="2020" data-tip="2020 · Spatial Projection">
             <div class="work-thumb-media">
               <img src="resource/img/thumbnail/5_1.png" alt="Naked Container" width="1440" height="864" loading="lazy">
             </div>
@@ -187,7 +188,7 @@
 
         <!-- 5. The Window (2018) -->
         <article class="work-col">
-          <a class="work-thumb" href="resource/thewindow.html">
+          <a class="work-thumb" href="resource/thewindow.html" data-year="2018" data-tip="2018 · Playable Browser Game">
             <div class="work-thumb-media">
               <img class="pos-top" src="resource/img/thumbnail/10.jpg" alt="The Window" width="704" height="704" loading="lazy">
             </div>
@@ -203,9 +204,34 @@
 
 </main>
 
+<script src="resource/js/interactive.js"></script>
 <script>
   (function () {
     const categories = Array.from(document.querySelectorAll('.work-category'));
+    const toggles = categories.map((s) => s.querySelector('.work-category-toggle')).filter(Boolean);
+
+    // Inject crisp corner hover badges without altering resting card layout
+    document.querySelectorAll('.work-thumb').forEach((thumb) => {
+      const media = thumb.querySelector('.work-thumb-media');
+      const year = thumb.getAttribute('data-year');
+      if (media && year && !media.querySelector('.yc-card-badge')) {
+        const badge = document.createElement('span');
+        badge.className = 'yc-card-badge';
+        badge.setAttribute('aria-hidden', 'true');
+        badge.textContent = year + ' ↗';
+        media.appendChild(badge);
+      }
+    });
+
+    function triggerPanelReveal(section) {
+      if (!section) return;
+      section.querySelectorAll('.work-col').forEach((col) => {
+        col.setAttribute('data-yc-reveal', '');
+      });
+      if (window.YChenInteractive) {
+        window.YChenInteractive.observeReveals(section);
+      }
+    }
 
     function setCategoryState(targetCategory, shouldOpen, updateHash = true) {
       categories.forEach((section) => {
@@ -223,6 +249,10 @@
         }
       });
 
+      if (shouldOpen && targetCategory) {
+        triggerPanelReveal(targetCategory);
+      }
+
       if (updateHash) {
         const nextHash = shouldOpen && targetCategory ? '#' + targetCategory.dataset.category : '';
         if (nextHash) {
@@ -235,7 +265,7 @@
       }
     }
 
-    categories.forEach((section) => {
+    categories.forEach((section, idx) => {
       const toggle = section.querySelector('.work-category-toggle');
       if (!toggle) return;
 
@@ -252,6 +282,16 @@
         const deltaY = nextTop - prevTop;
         if (Math.abs(deltaY) > 1) {
           window.scrollBy(0, deltaY);
+        }
+      });
+
+      toggle.addEventListener('keydown', (event) => {
+        if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
+          event.preventDefault();
+          const nextIdx = event.key === 'ArrowDown'
+            ? (idx + 1) % toggles.length
+            : (idx - 1 + toggles.length) % toggles.length;
+          if (toggles[nextIdx]) toggles[nextIdx].focus();
         }
       });
     });

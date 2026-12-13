@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>YCHen — UI/UX 130 Interactive Reference</title>
+  <link rel="stylesheet" href="resource/css/style.css">
+  <link rel="stylesheet" href="resource/css/interactive.css">
+  <link rel="stylesheet" href="resource/css/uiux.css">
+</head>
+<body class="uiux-page">
+
+  <header>
+    <nav id="nav">
+      <div id="headerbox_left">
+        <div id="n_logo" class="headerelement">
+          <a href="index.html"><img src="resource/img/logo/logo.png" class="logo-img" alt="YCH Logo"></a>
+        </div>
+        <div id="my_name" class="headerelement">
+          <a href="index.html">Y.Liang Chen</a>
+        </div>
+      </div>
+      <div id="headerbox">
+        <div id="n_photography" class="headerelement">
+          <a href="index.html">photography</a>
+        </div>
+        <div id="n_work" class="headerelement">
+          <a href="work.html">work</a>
+        </div>
+        <div id="n_about" class="headerelement active">
+          <a href="about.html">About</a>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main id="uiux-main" tabindex="-1"></main>
+
+  <!-- Global Command Palette (⌘K / Ctrl+K) -->
+  <div class="uiux-cmd-backdrop" id="uiux-cmd" role="dialog" aria-modal="true" aria-label="Quick jump to UI/UX term">
+    <div class="uiux-cmd-dialog">
+      <div class="uiux-cmd-head">
+        <span class="uiux-micro">(Jump · 130 Terms)</span>
+        <button type="button" class="uiux-chip uiux-micro" id="uiux-cmd-close">(Esc)</button>
+      </div>
+      <input type="search" id="uiux-cmd-input" class="uiux-input uiux-cmd-input" placeholder="搜索中文术语、English term 或编号 (001–130)..." autocomplete="off">
+      <ul class="uiux-cmd-list" id="uiux-cmd-list" role="listbox"></ul>
+    </div>
+  </div>
+
+  <script src="resource/js/interactive.js"></script>
+  <script src="resource/js/uiux-data.js"></script>
+  <script src="resource/js/uiux-glyphs-1.js"></script>
+  <script src="resource/js/uiux-glyphs-2.js"></script>
+  <script src="resource/js/uiux-demos-1.js"></script>
+  <script src="resource/js/uiux-demos-2.js"></script>
+  <script src="resource/js/uiux-demos-3.js"></script>
+  <script src="resource/js/uiux-demos-4.js"></script>
+  <script src="resource/js/uiux-app.js"></script>
+</body>
+</html>
